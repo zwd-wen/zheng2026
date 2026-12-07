@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="茶韵 · 关于项目：技术栈、功能清单与评分项对照">
+  <title>关于项目 · 茶韵</title>
+  <link rel="stylesheet" href="css/zheng_main.css">
+  <link rel="stylesheet" href="css/zheng_common.css">
+  <link rel="stylesheet" href="css/zheng_about.css">
+</head>
+<body>
+  <header class="zheng_topbar">
+    <div class="zheng_topbar_inner">
+      <a class="zheng_brand" href="index.html"><span class="zheng_brand_seal">茶</span><span class="zheng_brand_text"><strong>茶韵</strong><small>CHA YUN</small></span></a>
+      <nav class="zheng_nav_links">
+        <a href="index.html" data-nav="index">首页</a>
+        <a href="list.html" data-nav="list">茶品</a>
+        <a href="search.html" data-nav="search">搜索</a>
+        <a href="news.html" data-nav="news">茶讯</a>
+        <a href="gallery.html" data-nav="gallery">茶图</a>
+        <a href="profile.html" data-nav="profile">我的</a>
+        <a href="about.html" data-nav="about">关于</a>
+      </nav>
+      <a class="zheng_nav_user" id="zheng_nav_user" href="login.html">未登录</a>
+    </div>
+  </header>
+
+  <main class="zheng_page zheng_about">
+    <section class="zheng_about_hero">
+      <p class="zheng_eyebrow"><span>关于项目</span>自选 · 传统茶文化展示网页设计与实现</p>
+      <h1 class="zheng_about_title">茶韵<span>·</span>数字茶席</h1>
+      <p class="zheng_about_lead">
+        茶韵是一个面向 PC 端的传统茶文化展示网站。从茶类导航、茶品详情到茶讯与茶图，
+        用原生 HTML、CSS、JavaScript 搭起一方数字茶席；后端以 Node.js + Express 提供 RESTful 接口，
+        MySQL 存储茶品与用户数据，ECharts 负责数据可视化，硅基流动 DeepSeek 大模型承担 AI 茶艺伴读。
+      </p>
+      <div class="zheng_about_actions">
+        <a class="zheng_btn" href="index.html">回到首页</a>
+        <a class="zheng_btn zheng_btn--ghost" href="list.html">浏览茶品</a>
+      </div>
+    </section>
+
+    <section class="zheng_about_section">
+      <div class="zheng_section_head">
+        <h2>技术栈</h2>
+        <span class="zheng_count">原生三件套 + Node/Express + MySQL + DeepSeek + ECharts</span>
+      </div>
+      <div class="zheng_tech_grid">
+        <article class="zheng_card zheng_tech_card">
+          <span class="zheng_tech_no">01</span>
+          <h3>HTML / CSS / JavaScript</h3>
+          <p>原生三件套开发，不使用前端框架与第三方库；CSS 变量统一宣纸茶色，类名与函数统一 <code>zheng_</code> 前缀。</p>
+          <span class="zheng_tag">前端</span>
+        </article>
+        <article class="zheng_card zheng_tech_card">
+          <span class="zheng_tech_no">02</span>
+          <h3>Node.js + Express</h3>
+          <p>RESTful + MVC 分层，接口统一挂载在 <code>/api</code> 前缀，端口固定 <code>525</code>，支持跨域并托管前端静态资源。</p>
+          <span class="zheng_tag">后端</span>
+        </article>
+        <article class="zheng_card zheng_tech_card">
+          <span class="zheng_tech_no">03</span>
+          <h3>MySQL</h3>
+          <p>茶类、茶品、用户、收藏、新闻、图文等业务表，统一使用参数化查询，凭据集中存放在 <code>backend/.env</code>。</p>
+          <span class="zheng_tag">数据库</span>
+        </article>
+        <article class="zheng_card zheng_tech_card">
+          <span class="zheng_tech_no">04</span>
+          <h3>硅基流动 DeepSeek</h3>
+          <p>接入硅基流动平台的大模型接口，为用户提供 AI 茶艺问答与茶品伴读，回答内容结合站内茶品知识。</p>
+          <span class="zheng_tag">大模型</span>
+        </article>
+        <article class="zheng_card zheng_tech_card">
+          <span class="zheng_tech_no">05</span>
+          <h3>ECharts 5.5.1</h3>
+          <p>图表库本地化引入 <code>js/echarts.min.js</code>，不依赖任何 CDN，用于分类茶品数量与浏览量等数据可视化。</p>
+          <span class="zheng_tag">图表</span>
+        </article>
+        <article class="zheng_card zheng_tech_card">
+          <span class="zheng_tech_no">06</span>
+          <h3>JWT + bcrypt</h3>
+          <p>登录后签发 JWT，前端统一在请求头携带 <code>Authorization: Bearer &lt;token&gt;</code>；密码使用 bcrypt 加盐哈希存储。</p>
+          <span class="zheng_tag">安全</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="zheng_about_section">
+      <div class="zheng_section_head">
+        <h2>功能清单</h2>
+        <span class="zheng_count">前台浏览 · 用户中心 · AI 与后台</span>
+      </div>
+      <div class="zheng_func_grid">
+        <div class="zheng_func_item">
+          <span class="zheng_func_dot">✓</span>
+          <div><h3>茶类导航</h3><p>按绿茶、白茶、乌龙、红茶、黑茶、茶器、茶艺等分类浏览，显示各分类茶品数量。</p></div>
+        </div>
+        <div class="zheng_func_item">
+          <span class="zheng_func_dot">✓</span>
+          <div><h3>茶品列表与详情</h3><p>分页加载茶品，详情页展示封面、标签、正文与所属分类，并提供收藏入口。</p></div>
+        </div>
+        <div class="zheng_func_item">
+          <span class="zheng_func_dot">✓</span>
+          <div><h3>关键词搜索</h3><p>按标题、摘要与标签模糊匹配，搜索结果实时跳转详情。</p></div>
+        </div>
+        <div class="zheng_func_item">
+          <span class="zheng_func_dot">✓</span>
+          <div><h3>登录与注册</h3><p>注册校验用户名与邮箱唯一性，登录后本地保存 token 与用户信息，页头实时显示昵称。</p></div>
+        </div>
+        <div class="zheng_func_item">
+          <span class="zheng_func_dot">✓</span>
+          <div><h3>收藏夹</h3><p>登录用户可一键收藏或取消收藏茶品，个人中心集中查看已收藏内容。</p></div>
+        </div>
+        <div class="zheng_func_item">
+          <span class="zheng_func_dot">✓</span>
+          <div><h3>AI 茶艺伴读</h3><p>接入硅基流动 DeepSeek，围绕冲泡手法、茶器搭配与茶史提供对话式问答。</p></div>
+        </div>
+        <div class="zheng_func_item">
+          <span class="zheng_func_dot">✓</span>
+          <div><h3>标签相似度推荐</h3><p>依据标签余弦相似度与发布时效性综合打分，在详情页给出相关茶品推荐。</p></div>
+        </div>
+        <div class="zheng_func_item">
+          <span class="zheng_func_dot">✓</span>
+          <div><h3>后台管理</h3><p>管理员维护茶品、分类、用户与收藏数据，并通过 ECharts 查看数据总览。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zheng_about_section">
+      <div class="zheng_section_head">
+        <h2>评分项对照</h2>
+        <span class="zheng_count">对照实验指导书逐项落实</span>
+      </div>
+      <div class="zheng_table_wrap">
+        <table class="zheng_table">
+          <thead>
+            <tr>
+              <th>评分项</th>
+              <th>对应实现</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>页面与版式</td>
+              <td>首页、茶品、搜索、详情、茶讯、茶图、登录、注册、个人中心、关于、后台、数据库工具</td>
+              <td>12 个 PC 页面统一页头页脚，宣纸茶色变量贯穿全站，栅格化布局。</td>
+            </tr>
+            <tr>
+              <td>JavaScript 效果</td>
+              <td>轮播、分类导航、骨架屏、登录态刷新、错误提示</td>
+              <td>全部使用原生 JavaScript 实现，接口数据与错误同步输出浏览器控制台。</td>
+            </tr>
+            <tr>
+              <td>动画效果</td>
+              <td>轮播 <code>transform</code> 位移、卡片 hover 上浮、Canvas 茶叶背景</td>
+              <td>过渡统一使用 <code>transition</code> 与缓动曲线，尊重 <code>prefers-reduced-motion</code>。</td>
+            </tr>
+            <tr>
+              <td>接口调用</td>
+              <td><code>GET /api/category/list</code>、<code>GET /api/tea/list</code>、<code>GET /api/news</code> 等</td>
+              <td>统一 JSON 响应 <code>{ code, msg, data }</code>，封装公共请求方法自动携带 token。</td>
+            </tr>
+            <tr>
+              <td>图表展示</td>
+              <td>ECharts 5.5.1 本地文件 <code>js/echarts.min.js</code></td>
+              <td>图表数据来自后端统计接口，不使用 CDN 引用。</td>
+            </tr>
+            <tr>
+              <td>大模型应用</td>
+              <td>硅基流动 DeepSeek</td>
+              <td>AI 茶艺问答接口 <code>POST /api/ai/chat</code>，为茶品阅读提供伴随式讲解。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="zheng_about_section">
+      <div class="zheng_section_head">
+        <h2>作者信息</h2>
+        <span class="zheng_count">2026 年秋季学期</span>
+      </div>
+      <div class="zheng_card zheng_author_card">
+        <dl class="zheng_author_list">
+          <div><dt>姓名</dt><dd>郑雯迪</dd></div>
+          <div><dt>学号</dt><dd>24001010525</dd></div>
+          <div><dt>项目名称</dt><dd>茶韵 · 传统茶文化展示网页设计与实现</dd></div>
+          <div><dt>项目类别</dt><dd>自选</dd></div>
+          <div><dt>技术栈</dt><dd>HTML / CSS / JavaScript + Node.js / Express + MySQL</dd></div>
+          <div><dt>完成时间</dt><dd>2026-12-03</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="zheng_footer_pc"><div class="zheng_footer_inner"><p>茶韵 · 传统茶文化展示网页设计与实现</p><p><a href="about.html">关于项目</a> · <a href="database.html">数据库工具</a> · <a href="admin/index.html">后台管理</a> · 郑雯迪 · 24001010525</p></div></footer>
+
+  <script src="js/zheng_common.js"></script>
+</body>
+</html>

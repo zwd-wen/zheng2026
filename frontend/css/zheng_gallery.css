@@ -1,0 +1,228 @@
+/**
+ * 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 文件说明：茶文化图文列表页样式
+ */
+.zheng_gallery_main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px 0;
+}
+
+.zheng_back {
+  align-self: flex-start;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--zheng_ink_soft);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.zheng_back:hover {
+  color: var(--zheng_tea);
+}
+
+.zheng_gallery_hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zheng_gallery_page_title {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.zheng_gallery_desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_gallery_desc code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(138, 106, 63, 0.1);
+  font-size: 13px;
+  color: var(--zheng_tea);
+}
+
+/* 接口信息条 */
+.zheng_api_bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+  border: 1px solid rgba(138, 106, 63, 0.25);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.zheng_api_text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.zheng_api_method {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(96, 140, 104, 0.16);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #33553d;
+}
+
+.zheng_api_link {
+  border-bottom: 1px dashed rgba(138, 106, 63, 0.5);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  color: var(--zheng_tea);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.zheng_api_link:hover {
+  color: var(--zheng_ink);
+}
+
+.zheng_api_hint {
+  font-size: 12px;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_api_count {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_api_count b {
+  font-size: 16px;
+  color: var(--zheng_tea);
+}
+
+/* 图文卡片 */
+.zheng_gallery_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.zheng_gallery_card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 18px;
+  background: var(--zheng_card);
+  box-shadow: var(--zheng_shadow);
+  backdrop-filter: blur(10px);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.zheng_gallery_card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(138, 106, 63, 0.4);
+  box-shadow: 0 26px 48px -28px rgba(35, 53, 43, 0.55);
+}
+
+.zheng_gallery_thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: linear-gradient(150deg, #e9e0cc, #dcd2ba);
+}
+
+.zheng_gallery_thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.zheng_gallery_card:hover .zheng_gallery_thumb img {
+  transform: scale(1.06);
+}
+
+.zheng_gallery_category {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--zheng_tea);
+  backdrop-filter: blur(4px);
+}
+
+.zheng_gallery_body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px 20px;
+}
+
+.zheng_gallery_card_title {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.zheng_gallery_card_desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_gallery_meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_gallery_status {
+  grid-column: 1 / -1;
+  padding: 36px 0;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_gallery_status--error {
+  color: #8c3f35;
+}
+
+@media (max-width: 700px) {
+  .zheng_gallery_page_title {
+    font-size: 34px;
+  }
+}
+
+/* ---------------- 统一页头页脚适配 ---------------- */
+.zheng_gallery_page {
+  min-height: 0;
+}
+

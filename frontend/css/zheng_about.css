@@ -1,0 +1,237 @@
+/**
+ * 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 文件说明：关于项目页样式，技术栈、功能清单、评分项表格与作者信息
+ */
+.zheng_about {
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+  min-height: 0;
+  padding-top: 34px;
+  padding-bottom: 8px;
+}
+
+/* ---------------- 首屏 ---------------- */
+.zheng_about_hero {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 34px;
+  border-bottom: 1px solid var(--zheng_line);
+}
+
+.zheng_about_title {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: clamp(40px, 5vw, 60px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+}
+
+.zheng_about_title span {
+  margin: 0 0.18em;
+  color: var(--zheng_tea);
+}
+
+.zheng_about_lead {
+  max-width: 64em;
+  margin: 0;
+  color: var(--zheng_ink_soft);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.zheng_about_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.zheng_about code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(138, 106, 63, 0.1);
+  color: var(--zheng_tea);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+}
+
+/* ---------------- 技术栈 ---------------- */
+.zheng_tech_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.zheng_tech_card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.zheng_tech_card:hover {
+  border-color: rgba(138, 106, 63, 0.4);
+  box-shadow: 0 26px 44px -26px rgba(35, 53, 43, 0.5);
+  transform: translateY(-5px);
+}
+
+.zheng_tech_no {
+  color: var(--zheng_tea_light);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.zheng_tech_card h3 {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.zheng_tech_card p {
+  margin: 0;
+  color: var(--zheng_ink_soft);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.zheng_tech_card .zheng_tag {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* ---------------- 功能清单 ---------------- */
+.zheng_func_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+
+.zheng_func_item {
+  display: flex;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.46);
+  transition: background 0.26s ease, border-color 0.26s ease, transform 0.26s ease;
+}
+
+.zheng_func_item:hover {
+  border-color: rgba(138, 106, 63, 0.35);
+  background: rgba(255, 255, 255, 0.68);
+  transform: translateY(-3px);
+}
+
+.zheng_func_dot {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(96, 140, 104, 0.16);
+  color: #33553d;
+  font-size: 12px;
+}
+
+.zheng_func_item h3 {
+  margin: 0 0 4px;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.zheng_func_item p {
+  margin: 0;
+  color: var(--zheng_ink_soft);
+  font-size: 12.5px;
+  line-height: 1.85;
+}
+
+/* ---------------- 评分项表格 ---------------- */
+.zheng_table {
+  min-width: 640px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.zheng_table td:first-child {
+  color: var(--zheng_ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------------- 作者信息 ---------------- */
+.zheng_author_card {
+  padding: 26px 28px;
+}
+
+.zheng_author_list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 28px;
+  margin: 0;
+}
+
+.zheng_author_list div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.zheng_author_list dt {
+  color: var(--zheng_tea);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.zheng_author_list dd {
+  margin: 0;
+  color: var(--zheng_ink);
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 1100px) {
+  .zheng_tech_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zheng_author_list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .zheng_about {
+    gap: 34px;
+    padding-top: 24px;
+  }
+
+  .zheng_about_title {
+    font-size: 36px;
+  }
+
+  .zheng_tech_grid,
+  .zheng_func_grid,
+  .zheng_author_list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zheng_func_item {
+    padding: 16px;
+  }
+
+  .zheng_author_card {
+    padding: 20px;
+  }
+}

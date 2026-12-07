@@ -1,0 +1,291 @@
+/**
+ * 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 文件说明：登录 / 注册页样式，居中卡片 + 左侧茶席文案，复用 zheng_main.css 与 zheng_common.css 变量
+ */
+body.zheng_auth_body {
+  display: flex;
+  flex-direction: column;
+}
+
+.zheng_auth_page {
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 0;
+  padding: 52px 40px 64px;
+}
+
+/* ---------------- 居中卡片 ---------------- */
+.zheng_auth_card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 24px;
+  background: var(--zheng_card);
+  box-shadow: 0 34px 70px -42px rgba(35, 53, 43, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: zheng_auth_in 0.8s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+@keyframes zheng_auth_in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------- 左侧文案 ---------------- */
+.zheng_auth_quote {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 46px 38px;
+  overflow: hidden;
+  background:
+    radial-gradient(520px 320px at 88% 6%, rgba(255, 255, 255, 0.22), transparent 62%),
+    linear-gradient(158deg, rgba(138, 106, 63, 0.94), rgba(46, 66, 52, 0.92));
+  color: #f7f0e1;
+}
+
+.zheng_auth_quote::after {
+  content: "茶";
+  position: absolute;
+  right: -18px;
+  bottom: -58px;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 210px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.zheng_auth_quote_seal {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 27px;
+  letter-spacing: 0;
+}
+
+.zheng_auth_quote_en {
+  margin: 6px 0 0;
+  font-size: 10px;
+  letter-spacing: 0.38em;
+  color: rgba(247, 240, 225, 0.72);
+}
+
+.zheng_auth_quote_title {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+}
+
+.zheng_auth_quote_desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 2;
+  color: rgba(247, 240, 225, 0.82);
+}
+
+.zheng_auth_quote_list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: rgba(247, 240, 225, 0.85);
+}
+
+.zheng_auth_quote_list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zheng_auth_quote_list li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(247, 240, 225, 0.7);
+}
+
+/* ---------------- 右侧表单 ---------------- */
+.zheng_auth_panel {
+  display: flex;
+  flex-direction: column;
+  padding: 46px 42px 38px;
+}
+
+.zheng_auth_title {
+  margin: 4px 0 6px;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.zheng_auth_form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 18px;
+}
+
+.zheng_auth_form .zheng_form_row {
+  margin-bottom: 14px;
+}
+
+.zheng_auth_err {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8c3f35;
+}
+
+.zheng_auth_err:empty {
+  display: none;
+}
+
+.zheng_input.is-invalid {
+  border-color: rgba(140, 63, 53, 0.6);
+  background: rgba(255, 250, 248, 0.92);
+  box-shadow: 0 0 0 3px rgba(140, 63, 53, 0.1);
+}
+
+.zheng_auth_alert {
+  margin: 2px 0 16px;
+  padding: 11px 14px;
+  border: 1px solid rgba(140, 63, 53, 0.32);
+  border-radius: 12px;
+  background: rgba(140, 63, 53, 0.09);
+  color: #8c3f35;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.zheng_auth_alert--ok {
+  border-color: rgba(72, 112, 83, 0.32);
+  background: rgba(72, 112, 83, 0.1);
+  color: #33553d;
+}
+
+.zheng_auth_submit {
+  width: 100%;
+  margin-top: 6px;
+  padding: 13px 24px;
+}
+
+.zheng_auth_submit[disabled] {
+  cursor: progress;
+  opacity: 0.72;
+  transform: none;
+  box-shadow: none;
+}
+
+.zheng_auth_switch {
+  margin: 20px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--zheng_ink_soft);
+  text-align: center;
+}
+
+.zheng_auth_switch a {
+  color: var(--zheng_tea);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(138, 106, 63, 0.5);
+}
+
+.zheng_auth_switch a:hover {
+  color: var(--zheng_ink);
+}
+
+.zheng_auth_hint {
+  margin: 14px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--zheng_line);
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  color: var(--zheng_ink_soft);
+  text-align: center;
+}
+
+/* 已登录提示条 */
+.zheng_auth_notice {
+  margin: 16px 0 0;
+  padding: 12px 15px;
+  border: 1px dashed rgba(138, 106, 63, 0.42);
+  border-radius: 12px;
+  background: rgba(138, 106, 63, 0.08);
+  color: var(--zheng_tea);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.zheng_auth_notice a {
+  margin-left: 6px;
+  color: var(--zheng_ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(35, 53, 43, 0.35);
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 900px) {
+  .zheng_auth_page {
+    padding: 34px 22px 48px;
+  }
+
+  .zheng_auth_card {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+  }
+
+  .zheng_auth_quote {
+    gap: 8px;
+    padding: 26px 30px 24px;
+  }
+
+  .zheng_auth_quote_seal {
+    display: none;
+  }
+
+  .zheng_auth_quote_en,
+  .zheng_auth_quote_desc,
+  .zheng_auth_quote_list {
+    display: none;
+  }
+
+  .zheng_auth_quote_title {
+    font-size: 24px;
+  }
+
+  .zheng_auth_panel {
+    padding: 30px 28px 28px;
+  }
+
+  .zheng_auth_title {
+    font-size: 26px;
+  }
+}

@@ -1,0 +1,472 @@
+/**
+ * 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 文件说明：个人中心页样式，左侧账号信息卡 + 右侧收藏 / 足迹 Tab 内容
+ */
+.zheng_profile_page {
+  flex: 1 1 auto;
+  gap: 26px;
+  padding: 40px 40px 60px;
+}
+
+/* ---------------- 页首 ---------------- */
+.zheng_profile_hero {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zheng_profile_title {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 42px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.zheng_profile_desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_profile_desc code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(138, 106, 63, 0.1);
+  font-size: 12.5px;
+  color: var(--zheng_tea);
+}
+
+/* ---------------- 两栏布局 ---------------- */
+.zheng_profile_layout {
+  display: grid;
+  grid-template-columns: 312px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.zheng_profile_side {
+  position: sticky;
+  top: calc(var(--zheng_topbar_h) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------------- 账号信息卡 ---------------- */
+.zheng_profile_user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 30px 24px 24px;
+  text-align: center;
+}
+
+.zheng_profile_avatar {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border: 1px solid rgba(138, 106, 63, 0.5);
+  border-radius: 24px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(238, 226, 203, 0.72));
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.6), 0 16px 30px -22px rgba(35, 53, 43, 0.55);
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 38px;
+  line-height: 1;
+  color: var(--zheng_tea);
+}
+
+.zheng_profile_name {
+  margin: 6px 0 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  word-break: break-all;
+}
+
+.zheng_profile_email {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--zheng_ink_soft);
+  word-break: break-all;
+}
+
+.zheng_profile_tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 2px 0 4px;
+}
+
+.zheng_profile_status {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #8c3f35;
+}
+
+/* 后台管理入口 */
+.zheng_profile_admin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px 14px;
+  border: 1px dashed rgba(138, 106, 63, 0.45);
+  border-radius: 14px;
+  background: rgba(138, 106, 63, 0.08);
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+  transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+}
+
+.zheng_profile_admin:hover {
+  transform: translateY(-2px);
+  border-color: rgba(138, 106, 63, 0.7);
+  background: rgba(138, 106, 63, 0.14);
+}
+
+.zheng_profile_admin_seal {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(138, 106, 63, 0.16);
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 18px;
+  color: var(--zheng_tea);
+}
+
+.zheng_profile_admin_text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.zheng_profile_admin_text strong {
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--zheng_ink);
+}
+
+.zheng_profile_admin_text small {
+  margin-top: 2px;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_profile_admin_arrow {
+  margin-left: auto;
+  font-size: 15px;
+  color: var(--zheng_tea);
+}
+
+.zheng_profile_admin_tip {
+  width: 100%;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(140, 63, 53, 0.09);
+  font-size: 12px;
+  line-height: 1.7;
+  color: #8c3f35;
+  text-align: left;
+}
+
+.zheng_profile_logout {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* 统计卡 */
+.zheng_profile_stat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 16px 10px;
+  text-align: center;
+}
+
+.zheng_profile_stat div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.zheng_profile_stat div + div {
+  border-left: 1px solid var(--zheng_line);
+}
+
+.zheng_profile_stat em {
+  font-style: normal;
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_profile_stat b {
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--zheng_tea);
+}
+
+/* ---------------- Tab ---------------- */
+.zheng_profile_main {
+  min-width: 0;
+}
+
+.zheng_tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--zheng_line);
+}
+
+.zheng_tab {
+  position: relative;
+  padding: 12px 18px;
+  border: none;
+  background: none;
+  color: var(--zheng_ink_soft);
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: color 0.24s ease;
+}
+
+.zheng_tab span {
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(138, 106, 63, 0.12);
+  font-size: 11px;
+  color: var(--zheng_tea);
+}
+
+.zheng_tab:hover {
+  color: var(--zheng_tea);
+}
+
+.zheng_tab.is-active {
+  color: var(--zheng_ink);
+  font-weight: 600;
+}
+
+.zheng_tab.is-active::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  bottom: -1px;
+  left: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--zheng_tea_light), var(--zheng_tea));
+}
+
+.zheng_profile_panel {
+  padding-top: 22px;
+}
+
+.zheng_profile_panel[hidden] {
+  display: none;
+}
+
+.zheng_profile_tip {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid rgba(140, 63, 53, 0.3);
+  border-radius: 12px;
+  background: rgba(140, 63, 53, 0.08);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #8c3f35;
+}
+
+/* ---------------- 茶品卡片 ---------------- */
+.zheng_tea_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(224px, 1fr));
+  gap: 18px;
+}
+
+.zheng_profile_skeleton {
+  aspect-ratio: 3 / 4;
+}
+
+.zheng_tea_card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 16px;
+  background: var(--zheng_card);
+  box-shadow: var(--zheng_shadow);
+  backdrop-filter: blur(10px);
+  transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease, opacity 0.32s ease;
+}
+
+.zheng_tea_card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(138, 106, 63, 0.42);
+  box-shadow: 0 24px 44px -28px rgba(35, 53, 43, 0.55);
+}
+
+.zheng_tea_card.is-removing {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.zheng_tea_link {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.zheng_tea_cover {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: linear-gradient(150deg, #e9e0cc, #dcd2ba);
+}
+
+.zheng_tea_cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.zheng_tea_card:hover .zheng_tea_cover img {
+  transform: scale(1.06);
+}
+
+.zheng_tea_cat {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--zheng_tea);
+  backdrop-filter: blur(4px);
+}
+
+.zheng_tea_body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 12px;
+}
+
+.zheng_tea_title {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.zheng_tea_desc {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--zheng_ink_soft);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.zheng_tea_meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_tea_actions {
+  padding: 0 16px 14px;
+}
+
+.zheng_tea_actions .zheng_btn {
+  width: 100%;
+}
+
+.zheng_tea_actions .zheng_btn[disabled] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.zheng_tea_grid .zheng_empty {
+  grid-column: 1 / -1;
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 1000px) {
+  .zheng_profile_layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zheng_profile_side {
+    position: static;
+  }
+
+  .zheng_profile_user {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .zheng_profile_tags {
+    justify-content: flex-start;
+  }
+
+  .zheng_profile_avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    font-size: 30px;
+  }
+
+  .zheng_profile_logout {
+    width: auto;
+    min-width: 160px;
+  }
+}
+
+@media (max-width: 760px) {
+  .zheng_profile_page {
+    padding: 26px 16px 48px;
+  }
+
+  .zheng_profile_title {
+    font-size: 30px;
+  }
+
+  .zheng_tea_grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+  }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="茶韵 · 茶品列表，按茶类筛选与分页浏览全部茶品">
+  <title>茶品列表 · 茶韵</title>
+  <link rel="stylesheet" href="css/zheng_main.css">
+  <link rel="stylesheet" href="css/zheng_common.css">
+  <link rel="stylesheet" href="css/zheng_list.css">
+</head>
+<body>
+  <canvas id="zheng_canvas" class="zheng_canvas"></canvas>
+
+  <header class="zheng_topbar">
+    <div class="zheng_topbar_inner">
+      <a class="zheng_brand" href="index.html"><span class="zheng_brand_seal">茶</span><span class="zheng_brand_text"><strong>茶韵</strong><small>CHA YUN</small></span></a>
+      <nav class="zheng_nav_links">
+        <a href="index.html" data-nav="index">首页</a>
+        <a href="list.html" data-nav="list">茶品</a>
+        <a href="search.html" data-nav="search">搜索</a>
+        <a href="news.html" data-nav="news">茶讯</a>
+        <a href="gallery.html" data-nav="gallery">茶图</a>
+        <a href="profile.html" data-nav="profile">我的</a>
+        <a href="about.html" data-nav="about">关于</a>
+      </nav>
+      <a class="zheng_nav_user" id="zheng_nav_user" href="login.html">未登录</a>
+    </div>
+  </header>
+
+  <main class="zheng_page zheng_list_page">
+    <section class="zheng_list_hero">
+      <p class="zheng_eyebrow"><span>茶品名录</span>MySQL 数据表 zheng_tea</p>
+      <h1 class="zheng_list_title">茶品列表</h1>
+      <p class="zheng_list_desc">六大茶类与茶器、茶艺共聚一席。可依茶类筛选，也可通过链接参数直接定位；每张卡片均来自后端接口 <code>/api/tea/list</code>。</p>
+    </section>
+
+    <nav class="zheng_list_filters" id="zheng_list_filters" aria-label="茶类筛选">
+      <span class="zheng_skeleton zheng_filter_skeleton"></span>
+      <span class="zheng_skeleton zheng_filter_skeleton"></span>
+      <span class="zheng_skeleton zheng_filter_skeleton"></span>
+      <span class="zheng_skeleton zheng_filter_skeleton"></span>
+      <span class="zheng_skeleton zheng_filter_skeleton"></span>
+    </nav>
+
+    <section class="zheng_list_body">
+      <div class="zheng_list_toolbar">
+        <p class="zheng_list_result" id="zheng_list_result">正在加载茶品…</p>
+        <span class="zheng_list_hint" id="zheng_list_hint">数据来源 /api/tea/list</span>
+      </div>
+
+      <div class="zheng_list_grid" id="zheng_list_grid">
+        <div class="zheng_list_skeleton_card">
+          <span class="zheng_skeleton zheng_list_skeleton_cover"></span>
+          <div class="zheng_list_skeleton_body">
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--sm"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--xs"></span>
+          </div>
+        </div>
+        <div class="zheng_list_skeleton_card">
+          <span class="zheng_skeleton zheng_list_skeleton_cover"></span>
+          <div class="zheng_list_skeleton_body">
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--sm"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--xs"></span>
+          </div>
+        </div>
+        <div class="zheng_list_skeleton_card">
+          <span class="zheng_skeleton zheng_list_skeleton_cover"></span>
+          <div class="zheng_list_skeleton_body">
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--sm"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--xs"></span>
+          </div>
+        </div>
+        <div class="zheng_list_skeleton_card">
+          <span class="zheng_skeleton zheng_list_skeleton_cover"></span>
+          <div class="zheng_list_skeleton_body">
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--sm"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--xs"></span>
+          </div>
+        </div>
+        <div class="zheng_list_skeleton_card">
+          <span class="zheng_skeleton zheng_list_skeleton_cover"></span>
+          <div class="zheng_list_skeleton_body">
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--sm"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--xs"></span>
+          </div>
+        </div>
+        <div class="zheng_list_skeleton_card">
+          <span class="zheng_skeleton zheng_list_skeleton_cover"></span>
+          <div class="zheng_list_skeleton_body">
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--sm"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--xs"></span>
+          </div>
+        </div>
+        <div class="zheng_list_skeleton_card">
+          <span class="zheng_skeleton zheng_list_skeleton_cover"></span>
+          <div class="zheng_list_skeleton_body">
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--sm"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--xs"></span>
+          </div>
+        </div>
+        <div class="zheng_list_skeleton_card">
+          <span class="zheng_skeleton zheng_list_skeleton_cover"></span>
+          <div class="zheng_list_skeleton_body">
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--sm"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--xs"></span>
+          </div>
+        </div>
+        <div class="zheng_list_skeleton_card">
+          <span class="zheng_skeleton zheng_list_skeleton_cover"></span>
+          <div class="zheng_list_skeleton_body">
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--sm"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line"></span>
+            <span class="zheng_skeleton zheng_list_skeleton_line zheng_list_skeleton_line--xs"></span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="zheng_list_pager" id="zheng_list_pager" aria-label="茶品分页"></nav>
+    </section>
+  </main>
+
+  <footer class="zheng_footer_pc"><div class="zheng_footer_inner"><p>茶韵 · 传统茶文化展示网页设计与实现</p><p><a href="about.html">关于项目</a> · <a href="database.html">数据库工具</a> · <a href="admin/index.html">后台管理</a> · 郑雯迪 · 24001010525</p></div></footer>
+
+  <script src="js/zheng_background.js"></script>
+  <script src="js/zheng_common.js"></script>
+  <script src="js/zheng_list.js"></script>
+</body>
+</html>

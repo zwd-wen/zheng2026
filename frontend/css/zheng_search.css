@@ -1,0 +1,360 @@
+/**
+ * 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 文件说明：茶品搜索页样式，含大搜索框、搜索历史标签与两列结果卡片
+ */
+.zheng_search_page {
+  padding-top: 34px;
+  padding-bottom: 0;
+}
+
+/* ---------------- 搜索头部 ---------------- */
+.zheng_search_hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--zheng_line);
+  text-align: center;
+}
+
+.zheng_search_hero .zheng_eyebrow {
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.zheng_search_title {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.zheng_search_desc {
+  max-width: 48em;
+  margin: 0;
+  color: var(--zheng_ink_soft);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.zheng_search_box {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  max-width: 760px;
+  margin-top: 8px;
+}
+
+.zheng_search_input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 15px 24px;
+  border: 1px solid var(--zheng_line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--zheng_ink);
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  outline: none;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.zheng_search_input::placeholder {
+  color: rgba(85, 104, 91, 0.6);
+}
+
+.zheng_search_input:focus {
+  border-color: rgba(138, 106, 63, 0.6);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 4px rgba(138, 106, 63, 0.12);
+}
+
+.zheng_search_btn {
+  flex: 0 0 auto;
+  padding: 0 32px;
+  font-size: 14.5px;
+}
+
+/* ---------------- 搜索历史 ---------------- */
+.zheng_search_history {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.zheng_search_history[hidden] {
+  display: none;
+}
+
+.zheng_search_history_label {
+  color: var(--zheng_tea);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+
+.zheng_search_history_list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.zheng_search_history_item {
+  padding: 6px 14px;
+  border: 1px dashed rgba(138, 106, 63, 0.36);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.52);
+  color: var(--zheng_ink_soft);
+  font: inherit;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.24s ease, background 0.24s ease, border-color 0.24s ease,
+    transform 0.24s ease;
+}
+
+.zheng_search_history_item:hover {
+  border-color: rgba(138, 106, 63, 0.6);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--zheng_tea);
+  transform: translateY(-2px);
+}
+
+/* ---------------- 结果区 ---------------- */
+.zheng_search_result {
+  padding-top: 30px;
+}
+
+.zheng_search_bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--zheng_line);
+}
+
+.zheng_search_count {
+  margin: 0;
+  color: var(--zheng_ink_soft);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.zheng_search_count b {
+  color: var(--zheng_tea);
+  font-size: 17px;
+}
+
+.zheng_search_keyword {
+  color: var(--zheng_tea);
+}
+
+.zheng_search_api {
+  color: var(--zheng_ink_soft);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* ---------------- 两列结果卡片 ---------------- */
+.zheng_search_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.zheng_search_card {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 18px;
+  background: var(--zheng_card);
+  box-shadow: var(--zheng_shadow);
+  color: inherit;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+
+.zheng_search_card:hover {
+  border-color: rgba(138, 106, 63, 0.42);
+  box-shadow: 0 28px 46px -26px rgba(35, 53, 43, 0.56);
+  transform: translateY(-6px);
+}
+
+.zheng_search_card_cover {
+  position: relative;
+  min-height: 190px;
+  overflow: hidden;
+  background: linear-gradient(150deg, #e9e0cc, #dcd2ba);
+}
+
+.zheng_search_card_cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.zheng_search_card:hover .zheng_search_card_cover img {
+  transform: scale(1.05);
+}
+
+.zheng_search_card_cat {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--zheng_tea);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.zheng_search_card_body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 22px;
+}
+
+.zheng_search_card_title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.zheng_search_card_desc {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--zheng_ink_soft);
+  font-size: 13px;
+  line-height: 1.85;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.zheng_search_card_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+/* ---------------- 骨架屏与空状态 ---------------- */
+.zheng_search_skeleton_card {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 18px;
+  background: var(--zheng_card);
+}
+
+.zheng_search_skeleton_cover {
+  display: block;
+  min-height: 190px;
+  border-radius: 0;
+}
+
+.zheng_search_skeleton_body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 22px;
+}
+
+.zheng_search_skeleton_line {
+  display: block;
+  height: 13px;
+  border-radius: 6px;
+}
+
+.zheng_search_skeleton_line--sm {
+  width: 32%;
+  height: 10px;
+}
+
+.zheng_search_skeleton_line--xs {
+  width: 56%;
+  height: 10px;
+}
+
+.zheng_search_grid > .zheng_empty,
+.zheng_search_grid > .zheng_tip {
+  grid-column: 1 / -1;
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 1080px) {
+  .zheng_search_card,
+  .zheng_search_skeleton_card {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .zheng_search_grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .zheng_search_page {
+    padding-top: 24px;
+  }
+
+  .zheng_search_title {
+    font-size: 36px;
+  }
+
+  .zheng_search_box {
+    flex-direction: column;
+  }
+
+  .zheng_search_btn {
+    padding: 12px 24px;
+  }
+
+  .zheng_search_card,
+  .zheng_search_skeleton_card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zheng_search_card_cover {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .zheng_search_skeleton_cover {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}

@@ -1,0 +1,247 @@
+/**
+ * 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 文件说明：科技新闻列表页样式
+ */
+.zheng_news_main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px 0;
+}
+
+.zheng_back {
+  align-self: flex-start;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--zheng_ink_soft);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.zheng_back:hover {
+  color: var(--zheng_tea);
+}
+
+/* 页头 */
+.zheng_news_hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zheng_news_page_title {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.zheng_news_desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_news_desc code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(138, 106, 63, 0.1);
+  font-size: 13px;
+  color: var(--zheng_tea);
+}
+
+/* 接口信息条 */
+.zheng_api_bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+  border: 1px solid rgba(138, 106, 63, 0.25);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.zheng_api_text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.zheng_api_method {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(96, 140, 104, 0.16);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #33553d;
+}
+
+.zheng_api_link {
+  border-bottom: 1px dashed rgba(138, 106, 63, 0.5);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  color: var(--zheng_tea);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.zheng_api_link:hover {
+  color: var(--zheng_ink);
+}
+
+.zheng_api_hint {
+  font-size: 12px;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_api_count {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_api_count b {
+  font-size: 16px;
+  color: var(--zheng_tea);
+}
+
+/* 新闻列表 */
+.zheng_news_list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.zheng_news_item {
+  display: flex;
+  gap: 22px;
+  padding: 24px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 18px;
+  background: var(--zheng_card);
+  box-shadow: var(--zheng_shadow);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.zheng_news_item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(138, 106, 63, 0.4);
+  box-shadow: 0 24px 44px -28px rgba(35, 53, 43, 0.5);
+}
+
+.zheng_news_no {
+  flex: 0 0 auto;
+  padding-top: 2px;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: var(--zheng_tea_light);
+}
+
+.zheng_news_body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.zheng_news_head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.zheng_news_category {
+  padding: 4px 10px;
+  border: 1px solid var(--zheng_line);
+  border-radius: 999px;
+  background: rgba(138, 106, 63, 0.08);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--zheng_tea);
+}
+
+.zheng_news_item_title {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.zheng_news_summary {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_news_meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_news_link {
+  margin-left: auto;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--zheng_tea);
+  text-decoration: none;
+}
+
+.zheng_news_link:hover {
+  text-decoration: underline;
+}
+
+/* 状态提示 */
+.zheng_news_status {
+  padding: 36px 0;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_news_status--error {
+  color: #8c3f35;
+}
+
+@media (max-width: 700px) {
+  .zheng_news_page_title {
+    font-size: 34px;
+  }
+
+  .zheng_news_item {
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .zheng_news_no {
+    font-size: 18px;
+  }
+
+  .zheng_news_link {
+    margin-left: 0;
+  }
+}
+
+/* ---------------- 统一页头页脚适配 ---------------- */
+.zheng_news_page {
+  min-height: 0;
+}
+

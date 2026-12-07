@@ -1,0 +1,65 @@
+/**
+ * 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 文件说明：本地图标字体声明（基于开源的 Bootstrap Icons，字体文件存放于 frontend/fonts）
+ * 使用方式：<i class="zheng_icon zheng_icon_cup"></i>
+ */
+@font-face {
+  font-family: "zheng_iconfont";
+  src: url("../fonts/zheng_iconfont.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.zheng_icon {
+  display: inline-block;
+  font-family: "zheng_iconfont";
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  vertical-align: -0.125em;
+}
+
+.zheng_icon_cup::before {
+  content: "\f7eb";
+}
+
+.zheng_icon_flower::before {
+  content: "\f3cd";
+}
+
+.zheng_icon_droplet::before {
+  content: "\f30d";
+}
+
+.zheng_icon_sun::before {
+  content: "\f5a2";
+}
+
+.zheng_icon_book::before {
+  content: "\f194";
+}
+
+.zheng_icon_location::before {
+  content: "\f3e8";
+}
+
+.zheng_icon_calendar::before {
+  content: "\f214";
+}
+
+.zheng_icon_people::before {
+  content: "\f4d0";
+}
+
+.zheng_icon_search::before {
+  content: "\f52a";
+}
+
+.zheng_icon_arrow::before {
+  content: "\f138";
+}
+
+.zheng_icon_clock::before {
+  content: "\f292";
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="茶韵 · 注册会员，收藏茶品并记录浏览足迹">
+  <title>注册 · 茶韵</title>
+  <link rel="stylesheet" href="css/zheng_main.css">
+  <link rel="stylesheet" href="css/zheng_common.css">
+  <link rel="stylesheet" href="css/zheng_auth.css">
+</head>
+<body class="zheng_auth_body">
+  <canvas id="zheng_canvas" class="zheng_canvas"></canvas>
+
+  <header class="zheng_topbar">
+    <div class="zheng_topbar_inner">
+      <a class="zheng_brand" href="index.html"><span class="zheng_brand_seal">茶</span><span class="zheng_brand_text"><strong>茶韵</strong><small>CHA YUN</small></span></a>
+      <nav class="zheng_nav_links">
+        <a href="index.html" data-nav="index">首页</a>
+        <a href="list.html" data-nav="list">茶品</a>
+        <a href="search.html" data-nav="search">搜索</a>
+        <a href="news.html" data-nav="news">茶讯</a>
+        <a href="gallery.html" data-nav="gallery">茶图</a>
+        <a href="profile.html" data-nav="profile">我的</a>
+        <a href="about.html" data-nav="about">关于</a>
+      </nav>
+      <a class="zheng_nav_user" id="zheng_nav_user" href="login.html">未登录</a>
+    </div>
+  </header>
+
+  <main class="zheng_page zheng_auth_page">
+    <section class="zheng_auth_card">
+      <div class="zheng_auth_quote">
+        <span class="zheng_auth_quote_seal">茶</span>
+        <p class="zheng_auth_quote_en">CHA YUN · JOIN US</p>
+        <h2 class="zheng_auth_quote_title">新火试新茶<br>诗酒趁年华</h2>
+        <p class="zheng_auth_quote_desc">创建茶韵账号，把喜欢的茶品收进自己的茶席，浏览足迹也会自动留存，随时回来续上一盏。</p>
+        <ul class="zheng_auth_quote_list">
+          <li>免费注册 · 即刻可用</li>
+          <li>收藏茶品 · 一处归档</li>
+          <li>浏览足迹 · 自动记录</li>
+        </ul>
+      </div>
+
+      <div class="zheng_auth_panel">
+        <p class="zheng_eyebrow"><span>注册会员</span>只需一步即可开启茶席</p>
+        <h1 class="zheng_auth_title">注册茶韵</h1>
+
+        <form class="zheng_auth_form" id="zheng_register_form" novalidate>
+          <div class="zheng_form_row">
+            <label for="zheng_register_username">用户名</label>
+            <input class="zheng_input" id="zheng_register_username" name="username" type="text" maxlength="20" placeholder="3-20 位中文、字母、数字、_ . -" autocomplete="username">
+            <p class="zheng_auth_err" id="zheng_register_username_err"></p>
+          </div>
+
+          <div class="zheng_form_row">
+            <label for="zheng_register_email">邮箱</label>
+            <input class="zheng_input" id="zheng_register_email" name="email" type="email" maxlength="100" placeholder="用于接收通知，例如 tea@example.com" autocomplete="email">
+            <p class="zheng_auth_err" id="zheng_register_email_err"></p>
+          </div>
+
+          <div class="zheng_form_row">
+            <label for="zheng_register_password">密码</label>
+            <input class="zheng_input" id="zheng_register_password" name="password" type="password" maxlength="50" placeholder="不少于 6 位" autocomplete="new-password">
+            <p class="zheng_auth_err" id="zheng_register_password_err"></p>
+          </div>
+
+          <div class="zheng_form_row">
+            <label for="zheng_register_confirm">确认密码</label>
+            <input class="zheng_input" id="zheng_register_confirm" name="confirm" type="password" maxlength="50" placeholder="请再次输入密码" autocomplete="new-password">
+            <p class="zheng_auth_err" id="zheng_register_confirm_err"></p>
+          </div>
+
+          <p class="zheng_auth_alert" id="zheng_register_alert" role="alert" hidden></p>
+
+          <button class="zheng_btn zheng_auth_submit" id="zheng_register_submit" type="submit">注册</button>
+        </form>
+
+        <p class="zheng_auth_switch">已有账号？<a href="login.html">返回登录</a></p>
+        <p class="zheng_auth_hint">注册成功后使用新账号登录，即可收藏茶品并查看浏览足迹。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="zheng_footer_pc"><div class="zheng_footer_inner"><p>茶韵 · 传统茶文化展示网页设计与实现</p><p><a href="about.html">关于项目</a> · <a href="database.html">数据库工具</a> · <a href="admin/index.html">后台管理</a> · 郑雯迪 · 24001010525</p></div></footer>
+
+  <script src="js/zheng_background.js"></script>
+  <script src="js/zheng_common.js"></script>
+  <script src="js/zheng_register.js"></script>
+</body>
+</html>

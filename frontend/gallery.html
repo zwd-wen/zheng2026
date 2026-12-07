@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="茶韵 · 茶文化图文列表（数据来自 MySQL）">
+  <title>图文列表 · 茶韵</title>
+  <link rel="stylesheet" href="css/zheng_main.css">
+  <link rel="stylesheet" href="css/zheng_common.css">
+  <link rel="stylesheet" href="css/zheng_gallery.css">
+</head>
+<body>
+  <canvas id="zheng_canvas" class="zheng_canvas"></canvas>
+
+  <header class="zheng_topbar">
+    <div class="zheng_topbar_inner">
+      <a class="zheng_brand" href="index.html"><span class="zheng_brand_seal">茶</span><span class="zheng_brand_text"><strong>茶韵</strong><small>CHA YUN</small></span></a>
+      <nav class="zheng_nav_links">
+        <a href="index.html" data-nav="index">首页</a>
+        <a href="list.html" data-nav="list">茶品</a>
+        <a href="search.html" data-nav="search">搜索</a>
+        <a href="news.html" data-nav="news">茶讯</a>
+        <a href="gallery.html" data-nav="gallery">茶图</a>
+        <a href="profile.html" data-nav="profile">我的</a>
+        <a href="about.html" data-nav="about">关于</a>
+      </nav>
+      <a class="zheng_nav_user" id="zheng_nav_user" href="login.html">未登录</a>
+    </div>
+  </header>
+
+  <div class="zheng_page zheng_gallery_page">
+    <main class="zheng_gallery_main">
+      <a class="zheng_back" href="index.html">← 返回首页</a>
+
+      <section class="zheng_gallery_hero">
+        <p class="zheng_eyebrow"><span>图文列表</span>MySQL 数据表 zheng_gallery</p>
+        <h1 class="zheng_gallery_page_title">茶事图文</h1>
+        <p class="zheng_gallery_desc">图文内容存储在数据库表 <code>zheng_gallery</code> 中，图片由 AI 生成并作为网络地址保存，页面按发布时间倒序渲染。</p>
+      </section>
+
+      <section class="zheng_api_bar">
+        <div class="zheng_api_text">
+          <span class="zheng_api_method">GET</span>
+          <a class="zheng_api_link" id="zheng_api_link" href="/api/gallery" target="_blank" rel="noopener">/api/gallery</a>
+          <span class="zheng_api_hint">后端接口链接 · 点击可查看 JSON 原始数据</span>
+        </div>
+        <span class="zheng_api_count">共 <b id="zheng_gallery_total">--</b> 条</span>
+      </section>
+
+      <section class="zheng_gallery_section">
+        <div class="zheng_gallery_status" id="zheng_gallery_status">正在加载图文数据...</div>
+        <div class="zheng_gallery_grid" id="zheng_gallery_list"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="zheng_footer_pc"><div class="zheng_footer_inner"><p>茶韵 · 传统茶文化展示网页设计与实现</p><p><a href="about.html">关于项目</a> · <a href="database.html">数据库工具</a> · <a href="admin/index.html">后台管理</a> · 郑雯迪 · 24001010525</p></div></footer>
+
+  <script src="js/zheng_background.js"></script>
+  <script src="js/zheng_common.js"></script>
+  <script src="js/zheng_gallery.js"></script>
+</body>
+</html>

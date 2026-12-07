@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="茶韵 · 茶品详情：正文目录、收藏、浏览足迹、标签权重与 AI 茶博士问答">
+  <title>茶品详情 · 茶韵</title>
+  <link rel="stylesheet" href="css/zheng_main.css">
+  <link rel="stylesheet" href="css/zheng_common.css">
+  <link rel="stylesheet" href="css/zheng_detail.css">
+</head>
+<body>
+  <canvas id="zheng_canvas" class="zheng_canvas"></canvas>
+
+  <header class="zheng_topbar">
+    <div class="zheng_topbar_inner">
+      <a class="zheng_brand" href="index.html"><span class="zheng_brand_seal">茶</span><span class="zheng_brand_text"><strong>茶韵</strong><small>CHA YUN</small></span></a>
+      <nav class="zheng_nav_links">
+        <a href="index.html" data-nav="index">首页</a>
+        <a href="list.html" data-nav="list">茶品</a>
+        <a href="search.html" data-nav="search">搜索</a>
+        <a href="news.html" data-nav="news">茶讯</a>
+        <a href="gallery.html" data-nav="gallery">茶图</a>
+        <a href="profile.html" data-nav="profile">我的</a>
+        <a href="about.html" data-nav="about">关于</a>
+      </nav>
+      <a class="zheng_nav_user" id="zheng_nav_user" href="login.html">未登录</a>
+    </div>
+  </header>
+
+  <main class="zheng_page zheng_detail_page">
+    <nav class="zheng_breadcrumb" id="zheng_breadcrumb" aria-label="面包屑导航">
+      <a href="index.html">首页</a>
+      <span class="zheng_breadcrumb_sep">/</span>
+      <span class="zheng_detail_crumb_current">茶品详情</span>
+    </nav>
+
+    <div class="zheng_detail_layout" id="zheng_detail_layout">
+      <div class="zheng_detail_main">
+        <div class="zheng_detail_status" id="zheng_detail_status">正在加载茶品详情…</div>
+
+        <div class="zheng_detail_flow">
+          <article class="zheng_detail_article" id="zheng_detail_article" hidden>
+            <figure class="zheng_detail_cover">
+              <img id="zheng_detail_cover_img" src="" alt="茶品封面">
+            </figure>
+            <header class="zheng_detail_head">
+              <h1 class="zheng_detail_title" id="zheng_detail_title"></h1>
+              <p class="zheng_detail_subtitle" id="zheng_detail_subtitle" hidden></p>
+              <div class="zheng_detail_meta" id="zheng_detail_meta"></div>
+              <div class="zheng_detail_tag_row" id="zheng_detail_tags"></div>
+              <div class="zheng_detail_actions">
+                <button class="zheng_btn zheng_btn--ghost zheng_detail_fav" id="zheng_detail_fav" type="button" aria-pressed="false">
+                  <span class="zheng_detail_fav_icon" id="zheng_detail_fav_icon" aria-hidden="true">☆</span>
+                  <span id="zheng_detail_fav_text">收藏</span>
+                </button>
+                <span class="zheng_detail_fav_hint" id="zheng_detail_fav_hint">登录后可收藏这篇茶品</span>
+              </div>
+            </header>
+          </article>
+
+          <nav class="zheng_detail_toc" id="zheng_detail_toc" aria-label="正文目录" hidden>
+            <div class="zheng_detail_toc_head">
+              <span>正文目录</span>
+              <em id="zheng_detail_toc_count">-- 节</em>
+            </div>
+            <div class="zheng_detail_toc_list" id="zheng_detail_toc_list"></div>
+          </nav>
+
+          <section class="zheng_detail_content" id="zheng_detail_content" hidden></section>
+        </div>
+
+        <section class="zheng_detail_chart_card" id="zheng_detail_chart_card" hidden>
+          <div class="zheng_section_head zheng_section_head--sm">
+            <h2>浏览标签权重</h2>
+            <span class="zheng_count" id="zheng_detail_chart_hint">最近 5 次浏览</span>
+          </div>
+          <div class="zheng_detail_chart" id="zheng_detail_chart"></div>
+          <p class="zheng_detail_chart_empty" id="zheng_detail_chart_empty" hidden>暂无浏览记录，浏览几篇茶品后即可看到你的兴趣权重。</p>
+        </section>
+
+        <section class="zheng_detail_recommend" id="zheng_detail_recommend" hidden>
+          <div class="zheng_section_head">
+            <h2>猜你想喝</h2>
+            <span class="zheng_count" id="zheng_detail_rec_count">正在为你挑选</span>
+          </div>
+          <div class="zheng_detail_rec_grid" id="zheng_detail_rec_grid"></div>
+          <p class="zheng_detail_rec_status" id="zheng_detail_rec_status" hidden></p>
+        </section>
+      </div>
+
+      <aside class="zheng_detail_ai" id="zheng_detail_ai">
+        <button class="zheng_ai_reopen" id="zheng_ai_reopen" type="button" aria-label="展开 AI 茶博士">
+          <span class="zheng_ai_reopen_seal">茶</span>
+          <span class="zheng_ai_reopen_text">AI 茶博士</span>
+        </button>
+        <div class="zheng_ai_panel" id="zheng_ai_panel">
+          <div class="zheng_ai_head">
+            <div class="zheng_ai_head_text">
+              <span class="zheng_ai_seal">茶</span>
+              <div class="zheng_ai_head_names">
+                <strong>AI 茶博士</strong>
+                <small>围绕当前茶品答疑</small>
+              </div>
+            </div>
+            <button class="zheng_ai_collapse" id="zheng_ai_collapse" type="button" aria-label="收起 AI 茶博士面板">收起</button>
+          </div>
+          <div class="zheng_ai_stream" id="zheng_ai_stream" aria-live="polite"></div>
+          <form class="zheng_ai_form" id="zheng_ai_form">
+            <label class="zheng_ai_label" for="zheng_ai_input">想问点什么？</label>
+            <div class="zheng_ai_input_row">
+              <input class="zheng_input" id="zheng_ai_input" type="text" placeholder="例如：怎么冲泡？" autocomplete="off" maxlength="1000">
+              <button class="zheng_btn zheng_btn--sm" id="zheng_ai_send" type="submit">发送</button>
+            </div>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="zheng_footer_pc"><div class="zheng_footer_inner"><p>茶韵 · 传统茶文化展示网页设计与实现</p><p><a href="about.html">关于项目</a> · <a href="database.html">数据库工具</a> · <a href="admin/index.html">后台管理</a> · 郑雯迪 · 24001010525</p></div></footer>
+
+  <script src="js/zheng_background.js"></script>
+  <script src="js/echarts.min.js"></script>
+  <script src="js/zheng_common.js"></script>
+  <script src="js/zheng_detail.js"></script>
+</body>
+</html>

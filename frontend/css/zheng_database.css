@@ -1,0 +1,241 @@
+/**
+ * 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 文件说明：数据库连接页样式
+ */
+.zheng_db_main {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 40px 0 40px;
+}
+
+.zheng_back {
+  align-self: flex-start;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--zheng_ink_soft);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.zheng_back:hover {
+  color: var(--zheng_tea);
+}
+
+.zheng_db_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.zheng_db_card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 20px;
+  background: var(--zheng_card);
+  box-shadow: var(--zheng_shadow);
+  backdrop-filter: blur(10px);
+}
+
+.zheng_db_title {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.zheng_db_desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_db_form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.zheng_field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zheng_field label {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--zheng_tea);
+}
+
+.zheng_field input {
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid rgba(138, 106, 63, 0.25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.82);
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--zheng_ink);
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.zheng_field input:focus {
+  border-color: var(--zheng_tea);
+  box-shadow: 0 0 0 3px rgba(138, 106, 63, 0.12);
+}
+
+.zheng_db_button {
+  height: 50px;
+  margin-top: 4px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--zheng_tea), #6f5330);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 0.24em;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.zheng_db_button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -20px rgba(35, 53, 43, 0.85);
+}
+
+.zheng_db_button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 连接结果提示 */
+.zheng_result {
+  display: none;
+  padding: 18px 20px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.zheng_result--show {
+  display: block;
+}
+
+.zheng_result--success {
+  border-color: rgba(96, 140, 104, 0.4);
+  background: rgba(96, 140, 104, 0.12);
+  color: #33553d;
+}
+
+.zheng_result--error {
+  border-color: rgba(176, 88, 76, 0.38);
+  background: rgba(176, 88, 76, 0.1);
+  color: #8c3f35;
+}
+
+.zheng_result strong {
+  display: block;
+  margin-bottom: 6px;
+  letter-spacing: 0.08em;
+}
+
+.zheng_result_list {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zheng_result_list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.zheng_result_list b {
+  font-weight: 600;
+}
+
+/* 右侧说明 */
+.zheng_side_card {
+  padding: 28px;
+  border: 1px dashed rgba(138, 106, 63, 0.32);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.zheng_side_card h2 {
+  margin: 0 0 16px;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.zheng_side_card ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_side_card li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.zheng_side_card li::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--zheng_tea_light);
+}
+
+.zheng_side_card code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(138, 106, 63, 0.1);
+  font-size: 12px;
+  color: var(--zheng_tea);
+}
+
+@media (max-width: 900px) {
+  .zheng_db_layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .zheng_db_card {
+    padding: 26px;
+  }
+
+  .zheng_db_title {
+    font-size: 32px;
+  }
+}
+
+/* ---------------- 统一页头页脚适配 ---------------- */
+.zheng_db_page {
+  min-height: 0;
+}
+

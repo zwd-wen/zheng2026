@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="茶韵 · 搜索茶品，按茶名、产地与标签快速查找">
+  <title>搜索茶品 · 茶韵</title>
+  <link rel="stylesheet" href="css/zheng_main.css">
+  <link rel="stylesheet" href="css/zheng_common.css">
+  <link rel="stylesheet" href="css/zheng_search.css">
+</head>
+<body>
+  <canvas id="zheng_canvas" class="zheng_canvas"></canvas>
+
+  <header class="zheng_topbar">
+    <div class="zheng_topbar_inner">
+      <a class="zheng_brand" href="index.html"><span class="zheng_brand_seal">茶</span><span class="zheng_brand_text"><strong>茶韵</strong><small>CHA YUN</small></span></a>
+      <nav class="zheng_nav_links">
+        <a href="index.html" data-nav="index">首页</a>
+        <a href="list.html" data-nav="list">茶品</a>
+        <a href="search.html" data-nav="search">搜索</a>
+        <a href="news.html" data-nav="news">茶讯</a>
+        <a href="gallery.html" data-nav="gallery">茶图</a>
+        <a href="profile.html" data-nav="profile">我的</a>
+        <a href="about.html" data-nav="about">关于</a>
+      </nav>
+      <a class="zheng_nav_user" id="zheng_nav_user" href="login.html">未登录</a>
+    </div>
+  </header>
+
+  <main class="zheng_page zheng_search_page">
+    <section class="zheng_search_hero">
+      <p class="zheng_eyebrow"><span>全域检索</span>接口 /api/tea/search</p>
+      <h1 class="zheng_search_title">搜索茶品</h1>
+      <p class="zheng_search_desc">输入茶名、产地或标签，按下回车即可开始寻茶；停止输入 0.4 秒后也会自动检索，结果来自后端数据库。</p>
+
+      <form class="zheng_search_box" id="zheng_search_form" role="search">
+        <input class="zheng_search_input" id="zheng_search_input" type="search" placeholder="试试：白茶、武夷山、兰花香" autocomplete="off" aria-label="搜索茶品关键词">
+        <button class="zheng_btn zheng_search_btn" id="zheng_search_btn" type="submit">搜索</button>
+      </form>
+
+      <div class="zheng_search_history" id="zheng_search_history_wrap" hidden>
+        <span class="zheng_search_history_label">搜索历史</span>
+        <div class="zheng_search_history_list" id="zheng_search_history"></div>
+      </div>
+    </section>
+
+    <section class="zheng_search_result">
+      <div class="zheng_search_bar">
+        <p class="zheng_search_count" id="zheng_search_count">输入关键词开始搜索</p>
+        <span class="zheng_search_api">GET /api/tea/search?kw=</span>
+      </div>
+
+      <div class="zheng_search_grid" id="zheng_search_grid">
+        <div class="zheng_empty zheng_search_empty">
+          <strong>输入关键词，开始寻茶</strong>
+          <span>支持茶名、产地与标签，例如「白茶」「武夷山」「乌龙」。</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="zheng_footer_pc"><div class="zheng_footer_inner"><p>茶韵 · 传统茶文化展示网页设计与实现</p><p><a href="about.html">关于项目</a> · <a href="database.html">数据库工具</a> · <a href="admin/index.html">后台管理</a> · 郑雯迪 · 24001010525</p></div></footer>
+
+  <script src="js/zheng_background.js"></script>
+  <script src="js/zheng_common.js"></script>
+  <script src="js/zheng_search.js"></script>
+</body>
+</html>

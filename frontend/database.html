@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="茶韵 · MySQL 数据库连接">
+  <title>数据库连接 · 茶韵</title>
+  <link rel="stylesheet" href="css/zheng_main.css">
+  <link rel="stylesheet" href="css/zheng_common.css">
+  <link rel="stylesheet" href="css/zheng_database.css">
+</head>
+<body>
+  <canvas id="zheng_canvas" class="zheng_canvas"></canvas>
+
+  <header class="zheng_topbar">
+    <div class="zheng_topbar_inner">
+      <a class="zheng_brand" href="index.html"><span class="zheng_brand_seal">茶</span><span class="zheng_brand_text"><strong>茶韵</strong><small>CHA YUN</small></span></a>
+      <nav class="zheng_nav_links">
+        <a href="index.html" data-nav="index">首页</a>
+        <a href="list.html" data-nav="list">茶品</a>
+        <a href="search.html" data-nav="search">搜索</a>
+        <a href="news.html" data-nav="news">茶讯</a>
+        <a href="gallery.html" data-nav="gallery">茶图</a>
+        <a href="profile.html" data-nav="profile">我的</a>
+        <a href="about.html" data-nav="about">关于</a>
+      </nav>
+      <a class="zheng_nav_user" id="zheng_nav_user" href="login.html">未登录</a>
+    </div>
+  </header>
+
+  <div class="zheng_page zheng_db_page">
+    <main class="zheng_db_main">
+      <a class="zheng_back" href="index.html">← 返回首页</a>
+
+      <div class="zheng_db_layout">
+        <section class="zheng_db_card">
+          <p class="zheng_eyebrow"><span>系统工具</span>MySQL 数据库连接</p>
+          <h1 class="zheng_db_title">数据库连接</h1>
+          <p class="zheng_db_desc">输入 MySQL 用户名与密码，验证后端与数据库的连通性。</p>
+
+          <form class="zheng_db_form" id="zheng_db_form" autocomplete="off">
+            <div class="zheng_field">
+              <label for="zheng_db_user">用户名</label>
+              <input type="text" id="zheng_db_user" name="user" value="root" placeholder="请输入数据库用户名">
+            </div>
+            <div class="zheng_field">
+              <label for="zheng_db_password">密码</label>
+              <input type="password" id="zheng_db_password" name="password" value="123456" placeholder="请输入数据库密码">
+            </div>
+            <button class="zheng_db_button" id="zheng_db_submit" type="submit">连接数据库</button>
+          </form>
+
+          <div class="zheng_result" id="zheng_db_result" role="status" aria-live="polite"></div>
+        </section>
+
+        <aside class="zheng_db_side">
+          <div class="zheng_side_card">
+            <h2>连接说明</h2>
+            <ul>
+              <li>默认账号已预填，可直接点击「连接数据库」。</li>
+              <li>主机地址与目标数据库名由后端 <code>backend/.env</code> 统一配置。</li>
+              <li>连接结果与错误信息会同时输出到浏览器控制台。</li>
+              <li>页面仅用于本地开发调试，不会保存任何账号密码。</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <footer class="zheng_footer_pc"><div class="zheng_footer_inner"><p>茶韵 · 传统茶文化展示网页设计与实现</p><p><a href="about.html">关于项目</a> · <a href="database.html">数据库工具</a> · <a href="admin/index.html">后台管理</a> · 郑雯迪 · 24001010525</p></div></footer>
+
+  <script src="js/zheng_background.js"></script>
+  <script src="js/zheng_common.js"></script>
+  <script src="js/zheng_database.js"></script>
+</body>
+</html>

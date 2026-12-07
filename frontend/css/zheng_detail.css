@@ -1,0 +1,841 @@
+/**
+ * 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 文件说明：PC 端茶品详情页样式，含面包屑、左侧正文 + 右侧 AI 侧边栏栅格、吸顶目录、
+ *          标签权重图表、三列推荐卡片与 AI 面板滑入动画
+ */
+
+.zheng_detail_page {
+  padding-top: 24px;
+  padding-bottom: 12px;
+}
+
+/* hidden 属性优先于组件自身的 display，保证加载 / 错误状态切换可靠 */
+.zheng_detail_page [hidden] {
+  display: none !important;
+}
+
+/* ---------------- 面包屑 ---------------- */
+.zheng_breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: var(--zheng_ink_soft);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+}
+
+.zheng_breadcrumb a {
+  color: var(--zheng_ink_soft);
+  text-decoration: none;
+  transition: color 0.22s ease;
+}
+
+.zheng_breadcrumb a:hover {
+  color: var(--zheng_tea);
+}
+
+.zheng_breadcrumb_sep {
+  color: var(--zheng_tea_light);
+}
+
+.zheng_detail_crumb_current {
+  max-width: 42em;
+  overflow: hidden;
+  color: var(--zheng_ink);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------- 主体栅格：左正文 / 右 AI ---------------- */
+.zheng_detail_layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 28px;
+  align-items: start;
+  transition: grid-template-columns 0.32s ease;
+}
+
+.zheng_detail_layout.is_ai_collapsed {
+  grid-template-columns: 1fr 64px;
+}
+
+.zheng_detail_main {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+}
+
+/* 正文流：目录的 sticky 范围限定在封面 + 正文之间，不遮挡下方图表与推荐 */
+.zheng_detail_flow {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+}
+
+/* ---------------- 加载与错误状态 ---------------- */
+.zheng_detail_status {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 34px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 18px;
+  background: var(--zheng_card);
+  box-shadow: var(--zheng_shadow);
+  color: var(--zheng_ink_soft);
+  font-size: 13.5px;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.zheng_detail_status strong {
+  color: var(--zheng_ink);
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.zheng_detail_status p {
+  margin: 0;
+}
+
+.zheng_detail_status--error {
+  border-color: rgba(140, 63, 53, 0.28);
+}
+
+.zheng_detail_status--error strong {
+  color: #8c3f35;
+}
+
+.zheng_detail_status_link {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+/* ---------------- 文章头部 ---------------- */
+.zheng_detail_article {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 26px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 20px;
+  background: var(--zheng_card);
+  box-shadow: var(--zheng_shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.zheng_detail_cover {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(140deg, #dfe7d8, #e9dfc9);
+}
+
+.zheng_detail_cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zheng_detail_cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 32, 25, 0) 58%, rgba(20, 32, 25, 0.3));
+  pointer-events: none;
+}
+
+.zheng_detail_head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zheng_detail_title {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+}
+
+.zheng_detail_subtitle {
+  margin: 0;
+  color: var(--zheng_ink_soft);
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.1em;
+}
+
+.zheng_detail_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 2px;
+  padding: 12px 0;
+  border-top: 1px dashed var(--zheng_line);
+  border-bottom: 1px dashed var(--zheng_line);
+}
+
+.zheng_detail_meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--zheng_ink_soft);
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+}
+
+.zheng_detail_meta em {
+  color: var(--zheng_tea);
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+}
+
+.zheng_detail_tag_row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zheng_detail_actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+.zheng_detail_fav {
+  gap: 7px;
+}
+
+.zheng_detail_fav_icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.zheng_detail_fav.is-active {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--zheng_tea), #6f5228);
+  color: #fff;
+}
+
+.zheng_detail_fav_hint {
+  color: var(--zheng_ink_soft);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* ---------------- 吸顶目录 ---------------- */
+.zheng_detail_toc {
+  position: sticky;
+  top: calc(var(--zheng_topbar_h) + 12px);
+  z-index: 9;
+  padding: 13px 16px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 14px;
+  background: rgba(249, 245, 234, 0.86);
+  box-shadow: 0 10px 26px -24px rgba(35, 53, 43, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.zheng_detail_toc.is-stuck {
+  border-color: rgba(138, 106, 63, 0.4);
+  background: rgba(249, 245, 234, 0.96);
+  box-shadow: 0 20px 36px -22px rgba(35, 53, 43, 0.58);
+}
+
+.zheng_detail_toc_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--zheng_ink_soft);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+
+.zheng_detail_toc_head em {
+  color: var(--zheng_tea);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.zheng_detail_toc_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.zheng_detail_toc_link {
+  padding: 5px 12px;
+  border: 1px solid var(--zheng_line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--zheng_ink_soft);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: color 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+}
+
+.zheng_detail_toc_link:hover {
+  border-color: rgba(138, 106, 63, 0.4);
+  color: var(--zheng_tea);
+}
+
+.zheng_detail_toc_link.is-active {
+  border-color: rgba(138, 106, 63, 0.5);
+  background: rgba(138, 106, 63, 0.14);
+  color: var(--zheng_tea);
+  font-weight: 600;
+}
+
+/* ---------------- 正文 ---------------- */
+.zheng_detail_content {
+  padding: 6px 30px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 20px;
+  background: var(--zheng_card);
+  box-shadow: var(--zheng_shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.zheng_detail_section {
+  padding: 24px 0 10px;
+  border-bottom: 1px dashed var(--zheng_line);
+  scroll-margin-top: calc(var(--zheng_topbar_h) + 128px);
+}
+
+.zheng_detail_section:last-child {
+  border-bottom: none;
+}
+
+.zheng_detail_section_title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.zheng_detail_section_no {
+  color: var(--zheng_tea_light);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+}
+
+.zheng_detail_section p {
+  margin: 0 0 12px;
+  color: #3c4a41;
+  font-size: 14.5px;
+  line-height: 2.05;
+  letter-spacing: 0.02em;
+  text-indent: 2em;
+}
+
+.zheng_detail_section p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------- 标签权重图表 ---------------- */
+.zheng_detail_chart_card {
+  padding: 20px 24px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 18px;
+  background: var(--zheng_card);
+  box-shadow: var(--zheng_shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.zheng_detail_chart {
+  width: 100%;
+  height: 232px;
+}
+
+.zheng_detail_chart_empty {
+  margin: 0;
+  padding: 26px 10px 30px;
+  color: var(--zheng_ink_soft);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+/* ---------------- 推荐区 ---------------- */
+.zheng_detail_rec_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.zheng_detail_rec_card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 16px;
+  background: var(--zheng_card);
+  box-shadow: var(--zheng_shadow);
+  color: inherit;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+
+.zheng_detail_rec_card:hover {
+  border-color: rgba(138, 106, 63, 0.42);
+  box-shadow: 0 28px 46px -26px rgba(35, 53, 43, 0.56);
+  transform: translateY(-6px);
+}
+
+.zheng_detail_rec_cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(140deg, #dfe7d8, #e9dfc9);
+}
+
+.zheng_detail_rec_cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.zheng_detail_rec_card:hover .zheng_detail_rec_cover img {
+  transform: scale(1.06);
+}
+
+.zheng_detail_rec_body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 15px 16px;
+}
+
+.zheng_detail_rec_title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.zheng_detail_rec_reason {
+  color: var(--zheng_tea);
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+}
+
+.zheng_detail_rec_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.zheng_detail_rec_status {
+  margin: 14px 0 0;
+  padding: 16px;
+  border: 1px dashed var(--zheng_line);
+  border-radius: 12px;
+  color: var(--zheng_ink_soft);
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.zheng_detail_rec_status--error {
+  border-color: rgba(140, 63, 53, 0.32);
+  background: rgba(140, 63, 53, 0.06);
+  color: #8c3f35;
+}
+
+/* ---------------- AI 茶博士侧边栏 ---------------- */
+.zheng_detail_ai {
+  position: sticky;
+  top: calc(var(--zheng_topbar_h) + 16px);
+  min-width: 0;
+}
+
+@keyframes zheng_ai_slide_in {
+  from {
+    opacity: 0;
+    transform: translateX(56px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.zheng_ai_panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: calc(100vh - var(--zheng_topbar_h) - 40px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 20px;
+  background: rgba(252, 249, 242, 0.92);
+  box-shadow: 0 26px 46px -30px rgba(35, 53, 43, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: zheng_ai_slide_in 0.5s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+.zheng_ai_head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--zheng_line);
+  background: linear-gradient(135deg, rgba(138, 106, 63, 0.12), rgba(255, 255, 255, 0));
+}
+
+.zheng_ai_head_text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.zheng_ai_seal {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(138, 106, 63, 0.5);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--zheng_tea);
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 18px;
+}
+
+.zheng_ai_head_names {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.zheng_ai_head_names strong {
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.zheng_ai_head_names small {
+  overflow: hidden;
+  color: var(--zheng_ink_soft);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zheng_ai_collapse {
+  flex: 0 0 auto;
+  padding: 4px 11px;
+  border: 1px solid var(--zheng_line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--zheng_ink_soft);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.zheng_ai_collapse:hover {
+  border-color: rgba(138, 106, 63, 0.42);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--zheng_tea);
+}
+
+.zheng_ai_stream {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 168px;
+  max-height: 430px;
+  padding: 16px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.zheng_ai_stream::-webkit-scrollbar {
+  width: 6px;
+}
+
+.zheng_ai_stream::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(138, 106, 63, 0.26);
+}
+
+.zheng_ai_msg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 92%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+}
+
+.zheng_ai_msg--ai {
+  align-self: flex-start;
+  border: 1px solid var(--zheng_line);
+  border-bottom-left-radius: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--zheng_ink);
+}
+
+.zheng_ai_msg--user {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: linear-gradient(135deg, rgba(138, 106, 63, 0.94), rgba(111, 82, 40, 0.96));
+  color: #fff;
+}
+
+.zheng_ai_msg--error {
+  align-self: flex-start;
+  border: 1px solid rgba(140, 63, 53, 0.34);
+  background: rgba(140, 63, 53, 0.08);
+  color: #8c3f35;
+}
+
+.zheng_ai_msg--loading {
+  color: var(--zheng_ink_soft);
+}
+
+.zheng_ai_msg_text {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.zheng_ai_params {
+  overflow-x: auto;
+  border: 1px solid var(--zheng_line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.zheng_ai_table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  font-size: 11px;
+}
+
+.zheng_ai_table th,
+.zheng_ai_table td {
+  padding: 7px 6px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.zheng_ai_table th:nth-child(1),
+.zheng_ai_table td:nth-child(1) {
+  width: 22%;
+}
+
+.zheng_ai_table th:nth-child(2),
+.zheng_ai_table td:nth-child(2) {
+  width: 22%;
+}
+
+.zheng_ai_table th:nth-child(3),
+.zheng_ai_table td:nth-child(3) {
+  width: 26%;
+}
+
+.zheng_ai_table th:nth-child(4),
+.zheng_ai_table td:nth-child(4) {
+  width: 30%;
+}
+
+.zheng_ai_form {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--zheng_line);
+  background: rgba(255, 255, 255, 0.52);
+}
+
+.zheng_ai_label {
+  color: var(--zheng_ink_soft);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+}
+
+.zheng_ai_input_row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zheng_ai_input_row .zheng_input {
+  min-width: 0;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+.zheng_ai_input_row .zheng_btn {
+  flex: 0 0 auto;
+}
+
+.zheng_ai_reopen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 18px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 14px;
+  background: rgba(252, 249, 242, 0.92);
+  box-shadow: var(--zheng_shadow);
+  color: var(--zheng_tea);
+  cursor: pointer;
+  animation: zheng_ai_slide_in 0.4s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+.zheng_ai_reopen:hover {
+  border-color: rgba(138, 106, 63, 0.42);
+}
+
+.zheng_ai_reopen_seal {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(138, 106, 63, 0.5);
+  border-radius: 9px;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 15px;
+}
+
+.zheng_ai_reopen_text {
+  color: var(--zheng_ink_soft);
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  writing-mode: vertical-rl;
+}
+
+.zheng_detail_layout.is_ai_collapsed .zheng_ai_panel {
+  display: none;
+}
+
+.zheng_detail_layout.is_ai_collapsed .zheng_ai_reopen {
+  display: flex;
+}
+
+/* ---------------- 响应式：≤1000px 单列 ---------------- */
+@media (max-width: 1000px) {
+  .zheng_detail_layout,
+  .zheng_detail_layout.is_ai_collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .zheng_detail_ai {
+    position: static;
+  }
+
+  .zheng_detail_layout.is_ai_collapsed .zheng_ai_panel {
+    display: flex;
+  }
+
+  .zheng_detail_layout.is_ai_collapsed .zheng_ai_reopen {
+    display: none;
+  }
+
+  .zheng_ai_panel {
+    max-height: none;
+  }
+
+  .zheng_ai_stream {
+    min-height: 200px;
+    max-height: 380px;
+  }
+
+  .zheng_detail_toc {
+    position: static;
+  }
+
+  .zheng_detail_rec_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .zheng_detail_article {
+    padding: 16px 16px 22px;
+  }
+
+  .zheng_detail_content {
+    padding: 4px 16px 22px;
+  }
+
+  .zheng_detail_chart_card {
+    padding: 18px 16px 12px;
+  }
+
+  .zheng_detail_rec_grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zheng_detail_meta {
+    gap: 8px 16px;
+  }
+}

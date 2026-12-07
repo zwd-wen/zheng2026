@@ -1,0 +1,378 @@
+/**
+ * 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 文件说明：茶品列表页样式，含分类筛选胶囊、三列卡片、骨架屏与分页器
+ */
+.zheng_list_page {
+  padding-top: 30px;
+  padding-bottom: 0;
+}
+
+/* ---------------- 页头介绍 ---------------- */
+.zheng_list_hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--zheng_line);
+}
+
+.zheng_list_title {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.zheng_list_desc {
+  max-width: 62em;
+  margin: 0;
+  color: var(--zheng_ink_soft);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.zheng_list_desc code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(138, 106, 63, 0.1);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+  color: var(--zheng_tea);
+}
+
+/* ---------------- 分类筛选胶囊 ---------------- */
+.zheng_list_filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 0 4px;
+}
+
+.zheng_filter_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border: 1px solid var(--zheng_line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--zheng_ink_soft);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 0.26s ease, background 0.26s ease, border-color 0.26s ease,
+    transform 0.26s ease, box-shadow 0.26s ease;
+}
+
+.zheng_filter_btn:hover {
+  border-color: rgba(138, 106, 63, 0.42);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--zheng_tea);
+  transform: translateY(-2px);
+}
+
+.zheng_filter_btn.is-active {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--zheng_tea), #6f5228);
+  color: #fff;
+  box-shadow: 0 14px 24px -16px rgba(35, 53, 43, 0.7);
+}
+
+.zheng_filter_count {
+  font-size: 11px;
+  letter-spacing: 0;
+  opacity: 0.7;
+}
+
+.zheng_filter_skeleton {
+  display: inline-block;
+  width: 88px;
+  height: 36px;
+  border-radius: 999px;
+}
+
+/* ---------------- 结果工具条 ---------------- */
+.zheng_list_body {
+  padding-top: 18px;
+}
+
+.zheng_list_toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 18px;
+}
+
+.zheng_list_result {
+  margin: 0;
+  color: var(--zheng_ink_soft);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.zheng_list_result b {
+  color: var(--zheng_tea);
+  font-size: 17px;
+}
+
+.zheng_list_hint {
+  color: var(--zheng_ink_soft);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+/* ---------------- 三列卡片 ---------------- */
+.zheng_list_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.zheng_list_card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 18px;
+  background: var(--zheng_card);
+  box-shadow: var(--zheng_shadow);
+  color: inherit;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.34s ease, box-shadow 0.34s ease, border-color 0.34s ease;
+}
+
+.zheng_list_card:hover {
+  border-color: rgba(138, 106, 63, 0.42);
+  box-shadow: 0 30px 50px -28px rgba(35, 53, 43, 0.58);
+  transform: translateY(-8px);
+}
+
+.zheng_list_card_cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(150deg, #e9e0cc, #dcd2ba);
+}
+
+.zheng_list_card_cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.zheng_list_card:hover .zheng_list_card_cover img {
+  transform: scale(1.05);
+}
+
+.zheng_list_card_cat {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--zheng_tea);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.zheng_list_card_body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px 20px;
+}
+
+.zheng_list_card_title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.zheng_list_card_summary {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--zheng_ink_soft);
+  font-size: 13px;
+  line-height: 1.85;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.zheng_list_card_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.zheng_list_card_meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--zheng_line);
+  color: var(--zheng_ink_soft);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.zheng_list_views {
+  color: var(--zheng_tea);
+}
+
+/* ---------------- 骨架屏 ---------------- */
+.zheng_list_skeleton_card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 18px;
+  background: var(--zheng_card);
+}
+
+.zheng_list_skeleton_cover {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+
+.zheng_list_skeleton_body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px 22px;
+}
+
+.zheng_list_skeleton_line {
+  display: block;
+  height: 13px;
+  border-radius: 6px;
+}
+
+.zheng_list_skeleton_line--sm {
+  width: 34%;
+  height: 10px;
+}
+
+.zheng_list_skeleton_line--xs {
+  width: 58%;
+  height: 10px;
+}
+
+/* ---------------- 分页器 ---------------- */
+.zheng_list_pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 36px;
+}
+
+.zheng_list_pager[hidden] {
+  display: none;
+}
+
+.zheng_pager_total {
+  margin-right: 8px;
+  color: var(--zheng_ink_soft);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+}
+
+.zheng_pager_total b {
+  color: var(--zheng_tea);
+  font-size: 15px;
+}
+
+.zheng_pager_btn {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 13px;
+  border: 1px solid var(--zheng_line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--zheng_ink_soft);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.24s ease, background 0.24s ease, border-color 0.24s ease,
+    transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.zheng_pager_btn:hover:not(:disabled):not(.is-active) {
+  border-color: rgba(138, 106, 63, 0.42);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--zheng_tea);
+  transform: translateY(-2px);
+}
+
+.zheng_pager_btn.is-active {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--zheng_tea), #6f5228);
+  color: #fff;
+  box-shadow: 0 12px 22px -16px rgba(35, 53, 43, 0.7);
+  cursor: default;
+}
+
+.zheng_pager_btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.zheng_list_empty,
+.zheng_list_grid > .zheng_tip {
+  grid-column: 1 / -1;
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 1100px) {
+  .zheng_list_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .zheng_list_page {
+    padding-top: 22px;
+  }
+
+  .zheng_list_title {
+    font-size: 34px;
+  }
+
+  .zheng_list_grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .zheng_filter_btn {
+    padding: 7px 14px;
+    font-size: 12.5px;
+  }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="茶韵 · 个人中心，查看账号信息、收藏茶品与浏览足迹">
+  <title>个人中心 · 茶韵</title>
+  <link rel="stylesheet" href="css/zheng_main.css">
+  <link rel="stylesheet" href="css/zheng_common.css">
+  <link rel="stylesheet" href="css/zheng_profile.css">
+</head>
+<body>
+  <canvas id="zheng_canvas" class="zheng_canvas"></canvas>
+
+  <header class="zheng_topbar">
+    <div class="zheng_topbar_inner">
+      <a class="zheng_brand" href="index.html"><span class="zheng_brand_seal">茶</span><span class="zheng_brand_text"><strong>茶韵</strong><small>CHA YUN</small></span></a>
+      <nav class="zheng_nav_links">
+        <a href="index.html" data-nav="index">首页</a>
+        <a href="list.html" data-nav="list">茶品</a>
+        <a href="search.html" data-nav="search">搜索</a>
+        <a href="news.html" data-nav="news">茶讯</a>
+        <a href="gallery.html" data-nav="gallery">茶图</a>
+        <a href="profile.html" data-nav="profile">我的</a>
+        <a href="about.html" data-nav="about">关于</a>
+      </nav>
+      <a class="zheng_nav_user" id="zheng_nav_user" href="login.html">未登录</a>
+    </div>
+  </header>
+
+  <main class="zheng_page zheng_profile_page">
+    <section class="zheng_profile_hero">
+      <p class="zheng_eyebrow"><span>个人中心</span>收藏与浏览足迹都在这里</p>
+      <h1 class="zheng_profile_title">我的茶席</h1>
+      <p class="zheng_profile_desc">收藏列表来自数据库表 <code>zheng_favorite</code>，浏览足迹保存在本机 localStorage 的 <code>zheng_history</code> 中。</p>
+    </section>
+
+    <div class="zheng_profile_layout">
+      <aside class="zheng_profile_side">
+        <section class="zheng_card zheng_profile_user">
+          <span class="zheng_profile_avatar" id="zheng_profile_avatar">茶</span>
+          <h2 class="zheng_profile_name" id="zheng_profile_name">加载中…</h2>
+          <p class="zheng_profile_email" id="zheng_profile_email">—</p>
+          <div class="zheng_profile_tags">
+            <span class="zheng_tag" id="zheng_profile_role">普通用户</span>
+            <span class="zheng_tag" id="zheng_profile_since">加入时间 —</span>
+          </div>
+          <p class="zheng_profile_status" id="zheng_profile_status" hidden></p>
+
+          <a class="zheng_profile_admin" id="zheng_profile_admin" href="admin/index.html">
+            <span class="zheng_profile_admin_seal">管</span>
+            <span class="zheng_profile_admin_text"><strong>后台管理</strong><small>茶品 · 分类 · 用户维护</small></span>
+            <span class="zheng_profile_admin_arrow">→</span>
+          </a>
+          <p class="zheng_profile_admin_tip" id="zheng_profile_admin_tip" role="alert" hidden></p>
+
+          <button class="zheng_btn zheng_btn--ghost zheng_profile_logout" id="zheng_profile_logout" type="button">退出登录</button>
+        </section>
+
+        <section class="zheng_card zheng_profile_stat">
+          <div><em>收藏</em><b id="zheng_profile_stat_fav">--</b></div>
+          <div><em>足迹</em><b id="zheng_profile_stat_history">--</b></div>
+        </section>
+      </aside>
+
+      <section class="zheng_profile_main">
+        <div class="zheng_tabs" role="tablist" aria-label="个人中心内容切换">
+          <button class="zheng_tab is-active" id="zheng_tab_favorite" type="button" role="tab" aria-selected="true" aria-controls="zheng_panel_favorite" data-tab="favorite">我的收藏 <span id="zheng_fav_count">0</span></button>
+          <button class="zheng_tab" id="zheng_tab_history" type="button" role="tab" aria-selected="false" aria-controls="zheng_panel_history" data-tab="history">浏览历史 <span id="zheng_history_count">0</span></button>
+        </div>
+
+        <div class="zheng_profile_panel" id="zheng_panel_favorite" role="tabpanel" aria-labelledby="zheng_tab_favorite">
+          <div class="zheng_section_head zheng_section_head--sm">
+            <h2>我的收藏</h2>
+            <span class="zheng_count" id="zheng_fav_status">正在加载收藏…</span>
+          </div>
+          <p class="zheng_profile_tip" id="zheng_fav_tip" role="alert" hidden></p>
+          <div class="zheng_tea_grid" id="zheng_fav_grid">
+            <div class="zheng_skeleton zheng_profile_skeleton"></div>
+            <div class="zheng_skeleton zheng_profile_skeleton"></div>
+            <div class="zheng_skeleton zheng_profile_skeleton"></div>
+          </div>
+        </div>
+
+        <div class="zheng_profile_panel" id="zheng_panel_history" role="tabpanel" aria-labelledby="zheng_tab_history" hidden>
+          <div class="zheng_section_head zheng_section_head--sm">
+            <h2>浏览历史</h2>
+            <span class="zheng_count" id="zheng_history_status">来自本机记录</span>
+          </div>
+          <p class="zheng_profile_tip" id="zheng_history_tip" role="alert" hidden></p>
+          <div class="zheng_tea_grid" id="zheng_history_grid"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="zheng_footer_pc"><div class="zheng_footer_inner"><p>茶韵 · 传统茶文化展示网页设计与实现</p><p><a href="about.html">关于项目</a> · <a href="database.html">数据库工具</a> · <a href="admin/index.html">后台管理</a> · 郑雯迪 · 24001010525</p></div></footer>
+
+  <script src="js/zheng_background.js"></script>
+  <script src="js/zheng_common.js"></script>
+  <script src="js/zheng_profile.js"></script>
+</body>
+</html>
