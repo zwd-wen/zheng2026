@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="茶韵后台用户管理，支持搜索、分页、新增、编辑与删除">
+  <title>用户管理 · 茶韵后台</title>
+  <link rel="stylesheet" href="../css/zheng_admin.css">
+  <script src="../js/zheng_admin.js"></script>
+  <script>zheng_admin_guard();</script>
+</head>
+<body class="zheng_admin_body">
+  <div class="zheng_admin_shell">
+    <header class="zheng_admin_header">
+      <a class="zheng_admin_brand" href="index.html">
+        <span class="zheng_admin_brand_seal">茶</span>
+        <span class="zheng_admin_brand_text"><strong>茶韵 · 后台管理</strong><small>CHA YUN ADMIN CONSOLE</small></span>
+      </a>
+      <div class="zheng_admin_header_actions">
+        <span class="zheng_admin_current"><span class="zheng_admin_avatar" id="zheng_admin_avatar">A</span><span>当前管理员 <strong id="zheng_admin_name">—</strong></span></span>
+        <a class="zheng_admin_header_link" href="../index.html">返回前台</a>
+        <button class="zheng_admin_logout" id="zheng_admin_logout" type="button">退出登录</button>
+      </div>
+    </header>
+
+    <div class="zheng_admin_body_layout">
+      <aside class="zheng_admin_sidebar">
+        <nav class="zheng_admin_nav" aria-label="后台菜单">
+          <a href="index.html" data-zheng-menu="index"><span class="zheng_admin_nav_icon">仪</span><span class="zheng_admin_nav_text">仪表盘</span></a>
+          <a href="tea.html" data-zheng-menu="tea"><span class="zheng_admin_nav_icon">茶</span><span class="zheng_admin_nav_text">茶品管理</span></a>
+          <a href="category.html" data-zheng-menu="category"><span class="zheng_admin_nav_icon">类</span><span class="zheng_admin_nav_text">分类管理</span></a>
+          <a href="user.html" data-zheng-menu="user"><span class="zheng_admin_nav_icon">户</span><span class="zheng_admin_nav_text">用户管理</span></a>
+          <span class="zheng_admin_nav_divider"></span>
+          <a href="../index.html" class="zheng_admin_nav_exit"><span class="zheng_admin_nav_icon">返</span><span class="zheng_admin_nav_text">返回前台</span></a>
+        </nav>
+        <div class="zheng_admin_sidebar_foot">
+          <span class="zheng_admin_sidebar_seal">茶</span>
+          <p>郑雯迪 · 24001010525</p>
+          <small>传统茶文化展示网站</small>
+        </div>
+      </aside>
+
+      <main class="zheng_admin_main">
+        <div class="zheng_admin_main_inner">
+          <div class="zheng_admin_page_head">
+            <div>
+              <p class="zheng_admin_eyebrow">USER MANAGEMENT</p>
+              <h1>用户管理</h1>
+              <p class="zheng_admin_page_desc">维护用户账号、邮箱与角色权限</p>
+            </div>
+          </div>
+
+          <div class="zheng_admin_toolbar">
+            <div class="zheng_admin_search">
+              <input class="zheng_admin_input" id="zheng_user_search" type="search" placeholder="搜索用户名 / 邮箱 / 角色" autocomplete="off">
+            </div>
+            <button class="zheng_admin_btn zheng_admin_btn--primary" id="zheng_user_add" type="button">+ 新增用户</button>
+          </div>
+
+          <section class="zheng_admin_panel zheng_admin_panel--table">
+            <div class="zheng_admin_table_wrap">
+              <table class="zheng_admin_table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>用户名</th>
+                    <th>邮箱</th>
+                    <th>角色</th>
+                    <th>注册时间</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="zheng_user_tbody">
+                  <tr><td colspan="6"><div class="zheng_admin_empty">正在加载…</div></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="zheng_pager" id="zheng_user_pager"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="zheng_toast_stack" id="zheng_toast_stack"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var zheng_state = {
+        page: 1,
+        size: 10,
+        kw: '',
+        total: 0,
+        totalPages: 0,
+        list: []
+      };
+      var zheng_current_user = zheng_admin_get_user();
+      var zheng_tbody = null;
+      var zheng_pager = null;
+      var zheng_search = null;
+
+      function zheng_render_rows() {
+        if (!zheng_state.list.length) {
+          zheng_tbody.innerHTML = '<tr><td colspan="6"><div class="zheng_admin_empty">' +
+            (zheng_state.kw ? '没有找到匹配的用户' : '暂无用户数据') +
+            '</div></td></tr>';
+          return;
+        }
+
+        zheng_tbody.innerHTML = zheng_state.list.map(function (zheng_item) {
+          var zheng_is_admin = zheng_item.role === 'admin';
+          var zheng_is_self = zheng_current_user && Number(zheng_current_user.id) === Number(zheng_item.id);
+          return '<tr>' +
+            '<td class="zheng_admin_cell_id">' + zheng_admin_escape(zheng_item.id) + '</td>' +
+            '<td><div class="zheng_admin_cell_title">' + zheng_admin_escape(zheng_item.username) +
+              (zheng_is_self ? '<span class="zheng_admin_self">当前账号</span>' : '') + '</div></td>' +
+            '<td>' + zheng_admin_escape(zheng_item.email) + '</td>' +
+            '<td><span class="zheng_admin_role' + (zheng_is_admin ? ' zheng_admin_role--admin' : '') + '">' +
+              (zheng_is_admin ? '管理员' : '普通用户') + '</span></td>' +
+            '<td>' + zheng_admin_escape(zheng_admin_format_datetime(zheng_item.createdTime, true)) + '</td>' +
+            '<td><div class="zheng_admin_table_action">' +
+              '<button type="button" class="zheng_admin_link_btn" data-zheng-action="edit" data-zheng-id="' + zheng_admin_escape(zheng_item.id) + '">编辑</button>' +
+              '<button type="button" class="zheng_admin_link_btn zheng_admin_link_btn--danger" data-zheng-action="delete" data-zheng-id="' + zheng_admin_escape(zheng_item.id) + '">删除</button>' +
+            '</div></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function zheng_render_pager() {
+        zheng_admin_render_pager(zheng_pager, {
+          page: zheng_state.page,
+          total: zheng_state.total,
+          totalPages: zheng_state.totalPages,
+          onChange: function (zheng_next_page) {
+            zheng_state.page = zheng_next_page;
+            zheng_load_list();
+          }
+        });
+      }
+
+      async function zheng_load_list() {
+        zheng_tbody.innerHTML = '<tr><td colspan="6"><div class="zheng_admin_empty">正在加载…</div></td></tr>';
+        try {
+          var zheng_query = '/api/admin/user/list?page=' + zheng_state.page + '&size=' + zheng_state.size;
+          if (zheng_state.kw) {
+            zheng_query += '&kw=' + encodeURIComponent(zheng_state.kw);
+          }
+          var zheng_result = await zheng_admin_request(zheng_query);
+          var zheng_data = zheng_result.data || {};
+          zheng_state.list = zheng_data.list || [];
+          zheng_state.total = Number(zheng_data.total) || 0;
+          zheng_state.totalPages = Number(zheng_data.totalPages) || 0;
+          if (zheng_state.totalPages > 0 && zheng_state.page > zheng_state.totalPages) {
+            zheng_state.page = zheng_state.totalPages;
+            return zheng_load_list();
+          }
+          zheng_render_rows();
+        } catch (zheng_err) {
+          console.error('[后台用户] 列表加载失败：', zheng_err);
+          zheng_tbody.innerHTML = '<tr><td colspan="6"><div class="zheng_admin_empty zheng_admin_empty--error">' +
+            zheng_admin_escape(zheng_err.message || '用户列表加载失败') +
+            '</div></td></tr>';
+        }
+        zheng_render_pager();
+      }
+
+      function zheng_open_user_form(zheng_item) {
+        var zheng_is_edit = !!zheng_item;
+        zheng_admin_form_modal({
+          title: zheng_is_edit ? '编辑用户 · ' + zheng_item.username : '新增用户',
+          submitText: zheng_is_edit ? '保存修改' : '创建用户',
+          values: {
+            username: zheng_item ? zheng_item.username : '',
+            email: zheng_item ? zheng_item.email : '',
+            password: '',
+            role: zheng_item ? zheng_item.role : 'user'
+          },
+          fields: [
+            { name: 'username', label: '用户名', required: true, placeholder: '请输入用户名', maxlength: 50 },
+            { name: 'email', label: '邮箱', type: 'email', required: true, placeholder: 'name@example.com', maxlength: 100 },
+            {
+              name: 'password',
+              label: '密码',
+              type: 'password',
+              required: !zheng_is_edit,
+              placeholder: zheng_is_edit ? '留空表示不修改密码' : '至少 6 位',
+              maxlength: 50,
+              hint: zheng_is_edit ? '编辑时留空则保留原密码' : '密码长度不少于 6 位'
+            },
+            {
+              name: 'role',
+              label: '角色',
+              type: 'select',
+              required: true,
+              options: [
+                { value: 'user', label: '普通用户' },
+                { value: 'admin', label: '管理员' }
+              ]
+            }
+          ],
+          onSubmit: async function (zheng_values) {
+            var zheng_payload = {
+              username: zheng_values.username,
+              email: zheng_values.email,
+              password: zheng_values.password,
+              role: zheng_values.role
+            };
+            var zheng_result = await zheng_admin_request(
+              zheng_is_edit ? '/api/admin/user/' + zheng_item.id : '/api/admin/user',
+              {
+                method: zheng_is_edit ? 'PUT' : 'POST',
+                body: zheng_payload
+              }
+            );
+            zheng_admin_toast(zheng_result.msg || (zheng_is_edit ? '修改用户成功' : '新增用户成功'), 'success');
+            if (!zheng_is_edit) {
+              zheng_state.page = 1;
+            }
+            await zheng_load_list();
+          }
+        });
+      }
+
+      async function zheng_delete_user(zheng_item) {
+        var zheng_confirmed = await zheng_admin_confirm({
+          title: '删除用户',
+          message: '确定删除用户「' + zheng_item.username + '」吗？删除后不可恢复。',
+          confirmText: '确认删除',
+          danger: true
+        });
+        if (!zheng_confirmed) {
+          return;
+        }
+        try {
+          var zheng_result = await zheng_admin_request('/api/admin/user/' + zheng_item.id, { method: 'DELETE' });
+          zheng_admin_toast(zheng_result.msg || '删除用户成功', 'success');
+          await zheng_load_list();
+        } catch (zheng_err) {
+          console.error('[后台用户] 删除失败：', zheng_err);
+          zheng_admin_toast(zheng_err.message || '删除用户失败', 'error');
+        }
+      }
+
+      function zheng_apply_search() {
+        var zheng_next_kw = zheng_search.value.trim();
+        if (zheng_next_kw === zheng_state.kw) {
+          return;
+        }
+        zheng_state.kw = zheng_next_kw;
+        zheng_state.page = 1;
+        zheng_load_list();
+      }
+
+      document.addEventListener('DOMContentLoaded', async function () {
+        zheng_tbody = document.getElementById('zheng_user_tbody');
+        zheng_pager = document.getElementById('zheng_user_pager');
+        zheng_search = document.getElementById('zheng_user_search');
+
+        document.getElementById('zheng_user_add').addEventListener('click', function () {
+          zheng_open_user_form(null);
+        });
+
+        zheng_search.addEventListener('input', zheng_admin_debounce(zheng_apply_search, 400));
+        zheng_search.addEventListener('search', zheng_apply_search);
+
+        zheng_tbody.addEventListener('click', function (zheng_event) {
+          var zheng_button = zheng_event.target.closest('[data-zheng-action]');
+          if (!zheng_button) {
+            return;
+          }
+          var zheng_id = Number(zheng_button.getAttribute('data-zheng-id'));
+          var zheng_item = null;
+          zheng_state.list.forEach(function (zheng_row) {
+            if (Number(zheng_row.id) === zheng_id) {
+              zheng_item = zheng_row;
+            }
+          });
+          if (!zheng_item) {
+            return;
+          }
+          if (zheng_button.getAttribute('data-zheng-action') === 'edit') {
+            zheng_open_user_form(zheng_item);
+          } else {
+            zheng_delete_user(zheng_item);
+          }
+        });
+
+        await zheng_load_list();
+      });
+    })();
+  </script>
+</body>
+</html>

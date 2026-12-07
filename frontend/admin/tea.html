@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="茶韵后台茶品管理，支持搜索、分页、新增、编辑与删除">
+  <title>茶品管理 · 茶韵后台</title>
+  <link rel="stylesheet" href="../css/zheng_admin.css">
+  <script src="../js/zheng_admin.js"></script>
+  <script>zheng_admin_guard();</script>
+</head>
+<body class="zheng_admin_body">
+  <div class="zheng_admin_shell">
+    <header class="zheng_admin_header">
+      <a class="zheng_admin_brand" href="index.html">
+        <span class="zheng_admin_brand_seal">茶</span>
+        <span class="zheng_admin_brand_text"><strong>茶韵 · 后台管理</strong><small>CHA YUN ADMIN CONSOLE</small></span>
+      </a>
+      <div class="zheng_admin_header_actions">
+        <span class="zheng_admin_current"><span class="zheng_admin_avatar" id="zheng_admin_avatar">A</span><span>当前管理员 <strong id="zheng_admin_name">—</strong></span></span>
+        <a class="zheng_admin_header_link" href="../index.html">返回前台</a>
+        <button class="zheng_admin_logout" id="zheng_admin_logout" type="button">退出登录</button>
+      </div>
+    </header>
+
+    <div class="zheng_admin_body_layout">
+      <aside class="zheng_admin_sidebar">
+        <nav class="zheng_admin_nav" aria-label="后台菜单">
+          <a href="index.html" data-zheng-menu="index"><span class="zheng_admin_nav_icon">仪</span><span class="zheng_admin_nav_text">仪表盘</span></a>
+          <a href="tea.html" data-zheng-menu="tea"><span class="zheng_admin_nav_icon">茶</span><span class="zheng_admin_nav_text">茶品管理</span></a>
+          <a href="category.html" data-zheng-menu="category"><span class="zheng_admin_nav_icon">类</span><span class="zheng_admin_nav_text">分类管理</span></a>
+          <a href="user.html" data-zheng-menu="user"><span class="zheng_admin_nav_icon">户</span><span class="zheng_admin_nav_text">用户管理</span></a>
+          <span class="zheng_admin_nav_divider"></span>
+          <a href="../index.html" class="zheng_admin_nav_exit"><span class="zheng_admin_nav_icon">返</span><span class="zheng_admin_nav_text">返回前台</span></a>
+        </nav>
+        <div class="zheng_admin_sidebar_foot">
+          <span class="zheng_admin_sidebar_seal">茶</span>
+          <p>郑雯迪 · 24001010525</p>
+          <small>传统茶文化展示网站</small>
+        </div>
+      </aside>
+
+      <main class="zheng_admin_main">
+        <div class="zheng_admin_main_inner">
+          <div class="zheng_admin_page_head">
+            <div>
+              <p class="zheng_admin_eyebrow">TEA MANAGEMENT</p>
+              <h1>茶品管理</h1>
+              <p class="zheng_admin_page_desc">维护茶品名称、分类、标签、封面与正文内容</p>
+            </div>
+          </div>
+
+          <div class="zheng_admin_toolbar">
+            <div class="zheng_admin_search">
+              <input class="zheng_admin_input" id="zheng_tea_search" type="search" placeholder="搜索茶品名称 / 简介 / 标签" autocomplete="off">
+            </div>
+            <button class="zheng_admin_btn zheng_admin_btn--primary" id="zheng_tea_add" type="button">+ 新增茶品</button>
+          </div>
+
+          <section class="zheng_admin_panel zheng_admin_panel--table">
+            <div class="zheng_admin_table_wrap">
+              <table class="zheng_admin_table zheng_admin_table--tea">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>封面</th>
+                    <th>标题</th>
+                    <th>分类</th>
+                    <th>标签</th>
+                    <th>阅读量</th>
+                    <th>发布时间</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="zheng_tea_tbody">
+                  <tr><td colspan="8"><div class="zheng_admin_empty">正在加载…</div></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="zheng_pager" id="zheng_tea_pager"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="zheng_toast_stack" id="zheng_toast_stack"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var zheng_state = {
+        page: 1,
+        size: 10,
+        kw: '',
+        total: 0,
+        totalPages: 0,
+        list: []
+      };
+      var zheng_categories = [];
+      var zheng_tbody = null;
+      var zheng_pager = null;
+      var zheng_search = null;
+
+      function zheng_render_rows() {
+        if (!zheng_state.list.length) {
+          zheng_tbody.innerHTML = '<tr><td colspan="8"><div class="zheng_admin_empty">' +
+            (zheng_state.kw ? '没有找到匹配的茶品' : '暂无茶品数据') +
+            '</div></td></tr>';
+          return;
+        }
+
+        zheng_tbody.innerHTML = zheng_state.list.map(function (zheng_item) {
+          var zheng_cover = zheng_admin_cover_url(zheng_item.cover);
+          var zheng_thumb = zheng_cover
+            ? '<img class="zheng_admin_thumb" src="' + zheng_admin_escape(zheng_cover) + '" alt="' + zheng_admin_escape(zheng_item.title) + '" loading="lazy">'
+            : '<span class="zheng_admin_thumb zheng_admin_thumb--empty">无图</span>';
+          var zheng_tags = Array.isArray(zheng_item.tags) ? zheng_item.tags : [];
+          var zheng_tags_html = zheng_tags.length
+            ? zheng_tags.map(function (zheng_tag) {
+                return '<span class="zheng_admin_tag">' + zheng_admin_escape(zheng_tag) + '</span>';
+              }).join('')
+            : '<span class="zheng_admin_muted">—</span>';
+          var zheng_subtitle = zheng_item.subtitle
+            ? '<div class="zheng_admin_cell_sub">' + zheng_admin_escape(zheng_item.subtitle) + '</div>'
+            : '';
+          return '<tr>' +
+            '<td class="zheng_admin_cell_id">' + zheng_admin_escape(zheng_item.id) + '</td>' +
+            '<td>' + zheng_thumb + '</td>' +
+            '<td><div class="zheng_admin_cell_title">' + zheng_admin_escape(zheng_item.title) + '</div>' + zheng_subtitle + '</td>' +
+            '<td>' + zheng_admin_escape(zheng_item.categoryName || '—') + '</td>' +
+            '<td>' + zheng_tags_html + '</td>' +
+            '<td>' + Number(zheng_item.views || 0).toLocaleString('zh-CN') + '</td>' +
+            '<td>' + zheng_admin_escape(zheng_admin_format_datetime(zheng_item.publishTime, true)) + '</td>' +
+            '<td><div class="zheng_admin_table_action">' +
+              '<button type="button" class="zheng_admin_link_btn" data-zheng-action="edit" data-zheng-id="' + zheng_admin_escape(zheng_item.id) + '">编辑</button>' +
+              '<button type="button" class="zheng_admin_link_btn zheng_admin_link_btn--danger" data-zheng-action="delete" data-zheng-id="' + zheng_admin_escape(zheng_item.id) + '">删除</button>' +
+            '</div></td>' +
+          '</tr>';
+        }).join('');
+
+        Array.prototype.forEach.call(zheng_tbody.querySelectorAll('img.zheng_admin_thumb'), function (zheng_img) {
+          zheng_img.addEventListener('error', function () {
+            var zheng_placeholder = document.createElement('span');
+            zheng_placeholder.className = 'zheng_admin_thumb zheng_admin_thumb--empty';
+            zheng_placeholder.textContent = '无图';
+            if (zheng_img.parentNode) {
+              zheng_img.parentNode.replaceChild(zheng_placeholder, zheng_img);
+            }
+          });
+        });
+      }
+
+      function zheng_render_pager() {
+        zheng_admin_render_pager(zheng_pager, {
+          page: zheng_state.page,
+          total: zheng_state.total,
+          totalPages: zheng_state.totalPages,
+          onChange: function (zheng_next_page) {
+            zheng_state.page = zheng_next_page;
+            zheng_load_list();
+          }
+        });
+      }
+
+      async function zheng_load_categories() {
+        try {
+          var zheng_result = await zheng_admin_request('/api/category/list');
+          zheng_categories = (zheng_result.data && zheng_result.data.list) || [];
+          console.log('[后台茶品] 分类数据：', zheng_categories.length, '条');
+        } catch (zheng_err) {
+          console.error('[后台茶品] 分类加载失败：', zheng_err);
+          zheng_admin_toast('分类加载失败：' + zheng_err.message, 'error');
+        }
+      }
+
+      async function zheng_load_list() {
+        zheng_tbody.innerHTML = '<tr><td colspan="8"><div class="zheng_admin_empty">正在加载…</div></td></tr>';
+        try {
+          var zheng_query = '/api/admin/tea/list?page=' + zheng_state.page + '&size=' + zheng_state.size;
+          if (zheng_state.kw) {
+            zheng_query += '&kw=' + encodeURIComponent(zheng_state.kw);
+          }
+          var zheng_result = await zheng_admin_request(zheng_query);
+          var zheng_data = zheng_result.data || {};
+          zheng_state.list = zheng_data.list || [];
+          zheng_state.total = Number(zheng_data.total) || 0;
+          zheng_state.totalPages = Number(zheng_data.totalPages) || 0;
+          if (zheng_state.totalPages > 0 && zheng_state.page > zheng_state.totalPages) {
+            zheng_state.page = zheng_state.totalPages;
+            return zheng_load_list();
+          }
+          zheng_render_rows();
+        } catch (zheng_err) {
+          console.error('[后台茶品] 列表加载失败：', zheng_err);
+          zheng_tbody.innerHTML = '<tr><td colspan="8"><div class="zheng_admin_empty zheng_admin_empty--error">' +
+            zheng_admin_escape(zheng_err.message || '茶品列表加载失败') +
+            '</div></td></tr>';
+        }
+        zheng_render_pager();
+      }
+
+      function zheng_open_tea_form(zheng_item) {
+        if (!zheng_categories.length) {
+          zheng_admin_toast('分类数据尚未加载，请刷新页面后重试', 'error');
+          return;
+        }
+        var zheng_is_edit = !!zheng_item;
+        zheng_admin_form_modal({
+          title: zheng_is_edit ? '编辑茶品 · ' + zheng_item.title : '新增茶品',
+          submitText: zheng_is_edit ? '保存修改' : '创建茶品',
+          values: {
+            title: zheng_item ? zheng_item.title : '',
+            categoryId: zheng_item ? zheng_item.categoryId : '',
+            subtitle: zheng_item ? zheng_item.subtitle : '',
+            tags: zheng_item && Array.isArray(zheng_item.tags) ? zheng_item.tags.join(',') : '',
+            cover: zheng_item ? zheng_item.cover : '',
+            views: zheng_item ? zheng_item.views : 0,
+            publishTime: zheng_item ? zheng_admin_to_datetime_local(zheng_item.publishTime) : '',
+            summary: zheng_item ? zheng_item.summary : '',
+            content: zheng_item ? zheng_item.content : ''
+          },
+          fields: [
+            { name: 'title', label: '茶品名称', required: true, placeholder: '如：西湖龙井', maxlength: 120, full: true },
+            {
+              name: 'categoryId',
+              label: '所属分类',
+              type: 'select',
+              required: true,
+              placeholder: '请选择分类',
+              options: zheng_categories.map(function (zheng_category) {
+                return { value: zheng_category.id, label: zheng_category.name };
+              })
+            },
+            { name: 'subtitle', label: '副标题', placeholder: '一句话点题' },
+            { name: 'tags', label: '标签', placeholder: '如：绿茶,春茶', maxlength: 200, hint: '多个标签用逗号分隔' },
+            { name: 'cover', label: '封面图片地址', placeholder: '/images/xxx.jpg' },
+            { name: 'views', label: '阅读量', type: 'number', min: 0, step: 1 },
+            { name: 'publishTime', label: '发布时间', type: 'datetime-local', hint: '留空则使用当前时间' },
+            { name: 'summary', label: '茶品简介', type: 'textarea', rows: 3, maxlength: 500 },
+            { name: 'content', label: '正文内容', type: 'textarea', rows: 6 }
+          ],
+          onSubmit: async function (zheng_values) {
+            var zheng_payload = {
+              title: zheng_values.title,
+              categoryId: Number(zheng_values.categoryId) || 0,
+              subtitle: zheng_values.subtitle,
+              tags: zheng_values.tags,
+              cover: zheng_values.cover,
+              views: Number(zheng_values.views) || 0,
+              publishTime: zheng_values.publishTime ? zheng_values.publishTime.replace('T', ' ') : '',
+              summary: zheng_values.summary,
+              content: zheng_values.content
+            };
+            var zheng_result = await zheng_admin_request(
+              zheng_is_edit ? '/api/admin/tea/' + zheng_item.id : '/api/admin/tea',
+              {
+                method: zheng_is_edit ? 'PUT' : 'POST',
+                body: zheng_payload
+              }
+            );
+            zheng_admin_toast(zheng_result.msg || (zheng_is_edit ? '修改茶品成功' : '新增茶品成功'), 'success');
+            if (!zheng_is_edit) {
+              zheng_state.page = 1;
+            }
+            await zheng_load_list();
+          }
+        });
+      }
+
+      async function zheng_delete_tea(zheng_item) {
+        var zheng_confirmed = await zheng_admin_confirm({
+          title: '删除茶品',
+          message: '确定删除「' + zheng_item.title + '」吗？删除后不可恢复。',
+          confirmText: '确认删除',
+          danger: true
+        });
+        if (!zheng_confirmed) {
+          return;
+        }
+        try {
+          var zheng_result = await zheng_admin_request('/api/admin/tea/' + zheng_item.id, { method: 'DELETE' });
+          zheng_admin_toast(zheng_result.msg || '删除茶品成功', 'success');
+          await zheng_load_list();
+        } catch (zheng_err) {
+          console.error('[后台茶品] 删除失败：', zheng_err);
+          zheng_admin_toast(zheng_err.message || '删除茶品失败', 'error');
+        }
+      }
+
+      function zheng_apply_search() {
+        var zheng_next_kw = zheng_search.value.trim();
+        if (zheng_next_kw === zheng_state.kw) {
+          return;
+        }
+        zheng_state.kw = zheng_next_kw;
+        zheng_state.page = 1;
+        zheng_load_list();
+      }
+
+      document.addEventListener('DOMContentLoaded', async function () {
+        zheng_tbody = document.getElementById('zheng_tea_tbody');
+        zheng_pager = document.getElementById('zheng_tea_pager');
+        zheng_search = document.getElementById('zheng_tea_search');
+
+        document.getElementById('zheng_tea_add').addEventListener('click', function () {
+          zheng_open_tea_form(null);
+        });
+
+        zheng_search.addEventListener('input', zheng_admin_debounce(zheng_apply_search, 400));
+        zheng_search.addEventListener('search', zheng_apply_search);
+
+        zheng_tbody.addEventListener('click', function (zheng_event) {
+          var zheng_button = zheng_event.target.closest('[data-zheng-action]');
+          if (!zheng_button) {
+            return;
+          }
+          var zheng_id = Number(zheng_button.getAttribute('data-zheng-id'));
+          var zheng_item = null;
+          zheng_state.list.forEach(function (zheng_row) {
+            if (Number(zheng_row.id) === zheng_id) {
+              zheng_item = zheng_row;
+            }
+          });
+          if (!zheng_item) {
+            return;
+          }
+          if (zheng_button.getAttribute('data-zheng-action') === 'edit') {
+            zheng_open_tea_form(zheng_item);
+          } else {
+            zheng_delete_tea(zheng_item);
+          }
+        });
+
+        await zheng_load_categories();
+        await zheng_load_list();
+      });
+    })();
+  </script>
+</body>
+</html>

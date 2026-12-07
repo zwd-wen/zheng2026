@@ -1,0 +1,1486 @@
+/**
+ * 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 文件说明：后台管理独立样式，包含顶部 Header、左侧 Sidebar、主滚动内容区、统计卡、图表、表格、表单弹窗、轻提示与登录页
+ */
+:root {
+  --zheng_admin_ink: #23352b;
+  --zheng_admin_ink_soft: #55685b;
+  --zheng_admin_muted: #7b8a7e;
+  --zheng_admin_tea: #8a6a3f;
+  --zheng_admin_tea_deep: #6e5230;
+  --zheng_admin_gold: #c2a46d;
+  --zheng_admin_line: rgba(138, 106, 63, 0.16);
+  --zheng_admin_paper: #f6f1e6;
+  --zheng_admin_card: #fffdf8;
+  --zheng_admin_header_h: 64px;
+  --zheng_admin_sidebar_w: 224px;
+  --zheng_admin_radius: 16px;
+  --zheng_admin_shadow: 0 18px 40px -28px rgba(35, 53, 43, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: var(--zheng_admin_ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* ---------------- 后台整体骨架 ---------------- */
+.zheng_admin_body {
+  height: 100vh;
+  overflow: hidden;
+  background: var(--zheng_admin_paper);
+}
+
+.zheng_admin_shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.zheng_admin_header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex: 0 0 var(--zheng_admin_header_h);
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 26px;
+  border-bottom: 1px solid rgba(216, 192, 141, 0.28);
+  background: linear-gradient(115deg, #1e3027 0%, #2b4234 58%, #35503f 100%);
+  box-shadow: 0 10px 30px -22px rgba(15, 25, 19, 0.8);
+}
+
+.zheng_admin_header::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(216, 192, 141, 0.55), transparent);
+}
+
+.zheng_admin_brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #f6efdf;
+  text-decoration: none;
+}
+
+.zheng_admin_brand_seal {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(216, 192, 141, 0.6);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e6d3a6;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 20px;
+}
+
+.zheng_admin_brand_text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.zheng_admin_brand_text strong {
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.zheng_admin_brand_text small {
+  margin-top: 3px;
+  color: rgba(246, 239, 223, 0.55);
+  font-size: 9.5px;
+  letter-spacing: 0.28em;
+}
+
+.zheng_admin_header_actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: rgba(246, 239, 223, 0.85);
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+}
+
+.zheng_admin_current {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 12px 5px 5px;
+  border: 1px solid rgba(216, 192, 141, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.zheng_admin_current strong {
+  color: #f0dfb9;
+  font-weight: 600;
+}
+
+.zheng_admin_avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #c2a46d, #8a6a3f);
+  color: #22352b;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.zheng_admin_header_link {
+  padding: 7px 14px;
+  border: 1px solid rgba(216, 192, 141, 0.34);
+  border-radius: 999px;
+  color: #f0e4ca;
+  text-decoration: none;
+  transition: background 0.22s ease, border-color 0.22s ease;
+}
+
+.zheng_admin_header_link:hover {
+  border-color: rgba(216, 192, 141, 0.6);
+  background: rgba(216, 192, 141, 0.14);
+}
+
+.zheng_admin_logout {
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: rgba(216, 192, 141, 0.16);
+  color: #f6efdf;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.zheng_admin_logout:hover {
+  background: rgba(216, 192, 141, 0.3);
+  color: #fffaf0;
+}
+
+.zheng_admin_body_layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------------- 左侧菜单 ---------------- */
+.zheng_admin_sidebar {
+  display: flex;
+  flex: 0 0 var(--zheng_admin_sidebar_w);
+  flex-direction: column;
+  width: var(--zheng_admin_sidebar_w);
+  padding: 18px 0 16px;
+  overflow-y: auto;
+  border-right: 1px solid var(--zheng_admin_line);
+  background: linear-gradient(180deg, #f5eedf, #f0e7d6);
+}
+
+.zheng_admin_nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.zheng_admin_nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  margin: 4px 10px;
+  padding: 0 14px;
+  border-radius: 10px;
+  color: #5d6e62;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.zheng_admin_nav a::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: transparent;
+  transition: background 0.22s ease;
+}
+
+.zheng_admin_nav a:hover {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--zheng_admin_tea_deep);
+}
+
+.zheng_admin_nav a.is-active {
+  background: #fffdf8;
+  box-shadow: 0 10px 24px -18px rgba(35, 53, 43, 0.6);
+  color: var(--zheng_admin_tea_deep);
+  font-weight: 600;
+}
+
+.zheng_admin_nav a.is-active::before {
+  background: linear-gradient(180deg, var(--zheng_admin_gold), var(--zheng_admin_tea));
+}
+
+.zheng_admin_nav_icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(138, 106, 63, 0.25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--zheng_admin_tea);
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 15px;
+}
+
+.zheng_admin_nav a.is-active .zheng_admin_nav_icon {
+  border-color: var(--zheng_admin_tea_deep);
+  background: linear-gradient(145deg, #8a6a3f, #6e5230);
+  color: #fdf7e9;
+}
+
+.zheng_admin_nav_divider {
+  display: block;
+  height: 1px;
+  margin: 14px 24px;
+  background: var(--zheng_admin_line);
+}
+
+.zheng_admin_nav_exit {
+  color: #7d8a7f !important;
+}
+
+.zheng_admin_sidebar_foot {
+  margin-top: auto;
+  padding: 18px 20px 4px;
+  border-top: 1px solid var(--zheng_admin_line);
+}
+
+.zheng_admin_sidebar_seal {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(138, 106, 63, 0.4);
+  border-radius: 9px;
+  color: var(--zheng_admin_tea);
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 18px;
+}
+
+.zheng_admin_sidebar_foot p {
+  margin: 0;
+  color: var(--zheng_admin_ink_soft);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.zheng_admin_sidebar_foot small {
+  display: block;
+  margin-top: 4px;
+  color: var(--zheng_admin_muted);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+}
+
+/* ---------------- 主内容区（主滚动区域） ---------------- */
+.zheng_admin_main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 28px 30px 42px;
+  background:
+    radial-gradient(1000px 480px at 88% -10%, rgba(194, 164, 109, 0.18), transparent 60%),
+    radial-gradient(800px 420px at 0% 100%, rgba(96, 126, 104, 0.12), transparent 60%),
+    var(--zheng_admin_paper);
+}
+
+.zheng_admin_main_inner {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.zheng_admin_page_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.zheng_admin_eyebrow {
+  margin: 0 0 6px;
+  color: var(--zheng_admin_tea);
+  font-size: 11px;
+  letter-spacing: 0.34em;
+}
+
+.zheng_admin_page_head h1 {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.zheng_admin_page_desc {
+  margin: 8px 0 0;
+  color: var(--zheng_admin_muted);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.zheng_admin_page_actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.zheng_admin_updated {
+  color: var(--zheng_admin_muted);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+/* ---------------- 面板 ---------------- */
+.zheng_admin_panel {
+  overflow: hidden;
+  border: 1px solid var(--zheng_admin_line);
+  border-radius: var(--zheng_admin_radius);
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow: var(--zheng_admin_shadow);
+}
+
+.zheng_admin_panel_head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px 10px;
+}
+
+.zheng_admin_panel_head h2 {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.zheng_admin_panel_head p {
+  margin: 5px 0 0;
+  color: var(--zheng_admin_muted);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+}
+
+/* ---------------- 统计卡 ---------------- */
+.zheng_admin_stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.zheng_admin_stat {
+  position: relative;
+  padding: 20px 22px 18px;
+  overflow: hidden;
+  border: 1px solid var(--zheng_admin_line);
+  border-radius: var(--zheng_admin_radius);
+  background: linear-gradient(150deg, #fffdf8, #f7f0e2);
+  box-shadow: var(--zheng_admin_shadow);
+}
+
+.zheng_admin_stat::after {
+  content: attr(data-zheng-mark);
+  position: absolute;
+  right: 12px;
+  bottom: -10px;
+  color: rgba(138, 106, 63, 0.09);
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 66px;
+  line-height: 1;
+}
+
+.zheng_admin_stat_label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--zheng_admin_ink_soft);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.zheng_admin_stat_label::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--zheng_admin_gold);
+}
+
+.zheng_admin_stat_value {
+  display: block;
+  margin-top: 12px;
+  color: var(--zheng_admin_ink);
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.zheng_admin_stat_foot {
+  margin-top: 8px;
+  color: var(--zheng_admin_muted);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+/* ---------------- 图表 ---------------- */
+.zheng_admin_charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+  gap: 18px;
+}
+
+.zheng_admin_panel--chart {
+  padding-bottom: 12px;
+}
+
+.zheng_admin_chart {
+  width: 100%;
+  height: 330px;
+  padding: 0 6px;
+}
+
+.zheng_admin_chart_state {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--zheng_admin_muted);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+}
+
+/* ---------------- 工具条与搜索 ---------------- */
+.zheng_admin_toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.zheng_admin_search {
+  position: relative;
+  flex: 0 1 360px;
+  min-width: 220px;
+}
+
+.zheng_admin_search::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  width: 11px;
+  height: 11px;
+  margin-top: -7px;
+  border: 1.5px solid rgba(138, 106, 63, 0.55);
+  border-radius: 50%;
+}
+
+.zheng_admin_search::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 25px;
+  width: 6px;
+  height: 1.5px;
+  margin-top: 3px;
+  background: rgba(138, 106, 63, 0.55);
+  transform: rotate(45deg);
+  transform-origin: left center;
+}
+
+.zheng_admin_search .zheng_admin_input {
+  padding-left: 40px;
+}
+
+/* ---------------- 按钮 ---------------- */
+.zheng_admin_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--zheng_admin_tea), var(--zheng_admin_tea_deep));
+  box-shadow: 0 12px 24px -16px rgba(35, 53, 43, 0.65);
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.zheng_admin_btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 28px -16px rgba(35, 53, 43, 0.7);
+}
+
+.zheng_admin_btn:active {
+  transform: translateY(0);
+}
+
+.zheng_admin_btn--primary {
+  background: linear-gradient(135deg, #8a6a3f, #6e5230);
+}
+
+.zheng_admin_btn--ghost {
+  border-color: rgba(138, 106, 63, 0.28);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: none;
+  color: var(--zheng_admin_tea_deep);
+}
+
+.zheng_admin_btn--ghost:hover {
+  border-color: rgba(138, 106, 63, 0.48);
+  background: #fffdf8;
+}
+
+.zheng_admin_btn--danger {
+  background: linear-gradient(135deg, #ad4c3f, #8c3a30);
+}
+
+.zheng_admin_btn--sm {
+  height: 32px;
+  padding: 0 13px;
+  font-size: 12px;
+}
+
+.zheng_admin_btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------------- 表单 ---------------- */
+.zheng_admin_field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.zheng_admin_label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--zheng_admin_ink_soft);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+}
+
+.zheng_admin_required {
+  color: #b4553f;
+  font-size: 12px;
+}
+
+.zheng_admin_hint {
+  color: var(--zheng_admin_muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.zheng_admin_field_error {
+  color: #a4483c;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.zheng_admin_input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(138, 106, 63, 0.25);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--zheng_admin_ink);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zheng_admin_input::placeholder {
+  color: rgba(85, 104, 91, 0.55);
+}
+
+.zheng_admin_input:focus {
+  border-color: rgba(138, 106, 63, 0.6);
+  box-shadow: 0 0 0 3px rgba(138, 106, 63, 0.12);
+}
+
+.zheng_admin_input.is-invalid {
+  border-color: rgba(164, 72, 60, 0.65);
+  box-shadow: 0 0 0 3px rgba(164, 72, 60, 0.1);
+}
+
+textarea.zheng_admin_input {
+  height: auto;
+  padding: 10px 12px;
+  line-height: 1.75;
+  resize: vertical;
+}
+
+select.zheng_admin_input {
+  padding-right: 34px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--zheng_admin_tea) 50%),
+    linear-gradient(135deg, var(--zheng_admin_tea) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 17px,
+    calc(100% - 13px) 17px;
+  background-repeat: no-repeat;
+  background-size: 5px 5px, 5px 5px;
+  appearance: none;
+}
+
+/* ---------------- 表格 ---------------- */
+.zheng_admin_toolbar + .zheng_admin_panel--table {
+  margin-top: 4px;
+}
+
+.zheng_admin_table_wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.zheng_admin_table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.zheng_admin_table--tea {
+  min-width: 1020px;
+}
+
+.zheng_admin_table th {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--zheng_admin_line);
+  background: #f7f0e1;
+  color: var(--zheng_admin_tea_deep);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.zheng_admin_table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(138, 106, 63, 0.11);
+  color: #33443a;
+  vertical-align: middle;
+}
+
+.zheng_admin_table tbody tr:hover {
+  background: rgba(194, 164, 109, 0.08);
+}
+
+.zheng_admin_table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.zheng_admin_table .zheng_admin_cell_id {
+  color: var(--zheng_admin_muted);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+}
+
+.zheng_admin_cell_title {
+  color: var(--zheng_admin_ink);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.zheng_admin_cell_sub {
+  margin-top: 3px;
+  color: var(--zheng_admin_muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.zheng_admin_cell_intro {
+  display: -webkit-box;
+  max-width: 360px;
+  overflow: hidden;
+  color: var(--zheng_admin_ink_soft);
+  font-size: 12.5px;
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.zheng_admin_thumb {
+  display: block;
+  width: 58px;
+  height: 42px;
+  border-radius: 7px;
+  object-fit: cover;
+  background: rgba(138, 106, 63, 0.1);
+}
+
+.zheng_admin_thumb--empty {
+  display: inline-grid;
+  place-items: center;
+  color: var(--zheng_admin_muted);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+
+.zheng_admin_tag {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(138, 106, 63, 0.1);
+  color: var(--zheng_admin_tea_deep);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.zheng_admin_role {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(96, 126, 104, 0.12);
+  color: #4f6754;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
+
+.zheng_admin_role--admin {
+  background: rgba(138, 106, 63, 0.14);
+  color: var(--zheng_admin_tea_deep);
+}
+
+.zheng_admin_self {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid rgba(138, 106, 63, 0.35);
+  border-radius: 999px;
+  color: var(--zheng_admin_tea);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.zheng_admin_muted {
+  color: var(--zheng_admin_muted);
+}
+
+.zheng_admin_table_action {
+  display: inline-flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.zheng_admin_link_btn {
+  padding: 5px 10px;
+  border: 1px solid rgba(138, 106, 63, 0.24);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--zheng_admin_tea_deep);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.zheng_admin_link_btn:hover {
+  border-color: rgba(138, 106, 63, 0.5);
+  background: rgba(138, 106, 63, 0.07);
+}
+
+.zheng_admin_link_btn--danger {
+  border-color: rgba(164, 72, 60, 0.26);
+  color: #a4483c;
+}
+
+.zheng_admin_link_btn--danger:hover {
+  border-color: rgba(164, 72, 60, 0.5);
+  background: rgba(164, 72, 60, 0.07);
+}
+
+.zheng_admin_empty {
+  padding: 52px 20px;
+  color: var(--zheng_admin_muted);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.zheng_admin_empty--error {
+  color: #a4483c;
+}
+
+/* ---------------- 分页 ---------------- */
+.zheng_pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 18px;
+  border-top: 1px solid var(--zheng_admin_line);
+  background: rgba(247, 240, 225, 0.5);
+}
+
+.zheng_pager_info {
+  color: var(--zheng_admin_muted);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+}
+
+.zheng_pager_nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.zheng_pager_btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid rgba(138, 106, 63, 0.22);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--zheng_admin_ink_soft);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.zheng_pager_btn:hover:not(:disabled) {
+  border-color: rgba(138, 106, 63, 0.5);
+  color: var(--zheng_admin_tea_deep);
+}
+
+.zheng_pager_btn.is-active {
+  border-color: var(--zheng_admin_tea);
+  background: var(--zheng_admin_tea);
+  color: #fff;
+  cursor: default;
+}
+
+.zheng_pager_btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.zheng_pager_ellipsis {
+  padding: 0 3px;
+  color: var(--zheng_admin_tea);
+  font-size: 12.5px;
+}
+
+/* ---------------- 弹窗 ---------------- */
+.zheng_admin_mask {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(24, 36, 29, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: zheng_admin_fade 0.2s ease both;
+}
+
+.zheng_admin_modal {
+  display: flex;
+  flex-direction: column;
+  width: min(760px, 100%);
+  max-height: 88vh;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fdfaf3;
+  box-shadow: 0 30px 70px -20px rgba(20, 31, 25, 0.55);
+  animation: zheng_admin_pop 0.24s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.zheng_admin_modal_head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--zheng_admin_line);
+  background: linear-gradient(120deg, #fffdf8, #f7f0e2);
+}
+
+.zheng_admin_modal_title {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.zheng_admin_modal_close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--zheng_admin_muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.zheng_admin_modal_close:hover {
+  background: rgba(138, 106, 63, 0.1);
+  color: var(--zheng_admin_tea_deep);
+}
+
+.zheng_admin_form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.zheng_admin_modal_body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 20px 24px 8px;
+  overflow-y: auto;
+}
+
+.zheng_admin_form_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+}
+
+.zheng_admin_field--full {
+  grid-column: 1 / -1;
+}
+
+.zheng_admin_form_error {
+  margin: 14px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid rgba(164, 72, 60, 0.25);
+  border-radius: 8px;
+  background: rgba(164, 72, 60, 0.08);
+  color: #a4483c;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.zheng_admin_modal_foot {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px 20px;
+  border-top: 1px solid var(--zheng_admin_line);
+}
+
+.zheng_confirm {
+  width: min(430px, 100%);
+  padding: 24px;
+  border-radius: 16px;
+  background: #fdfaf3;
+  box-shadow: 0 30px 70px -20px rgba(20, 31, 25, 0.55);
+  animation: zheng_admin_pop 0.24s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.zheng_confirm_title {
+  margin: 0 0 10px;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.zheng_confirm_text {
+  margin: 0 0 22px;
+  color: var(--zheng_admin_ink_soft);
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+.zheng_confirm_actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ---------------- 轻提示 ---------------- */
+.zheng_toast_stack {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.zheng_toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 16px;
+  border: 1px solid var(--zheng_admin_line);
+  border-left: 4px solid #5d7a60;
+  border-radius: 10px;
+  background: #fffdf8;
+  box-shadow: 0 18px 40px -18px rgba(35, 53, 43, 0.5);
+  color: #33443a;
+  font-size: 13px;
+  line-height: 1.6;
+  pointer-events: auto;
+  animation: zheng_admin_toast_in 0.26s ease both;
+}
+
+.zheng_toast--error {
+  border-left-color: #a4483c;
+}
+
+.zheng_toast--info {
+  border-left-color: var(--zheng_admin_tea);
+}
+
+.zheng_toast.is-leaving {
+  animation: zheng_admin_toast_out 0.24s ease both;
+}
+
+.zheng_toast_dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: #5d7a60;
+}
+
+.zheng_toast--error .zheng_toast_dot {
+  background: #a4483c;
+}
+
+.zheng_toast--info .zheng_toast_dot {
+  background: var(--zheng_admin_tea);
+}
+
+/* ---------------- 登录页 ---------------- */
+.zheng_admin_login_body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 32px;
+  background:
+    radial-gradient(900px 520px at 82% -8%, rgba(194, 164, 109, 0.28), transparent 62%),
+    radial-gradient(760px 480px at 4% 104%, rgba(96, 126, 104, 0.24), transparent 60%),
+    linear-gradient(160deg, #1f3028 0%, #2b4234 55%, #3a5142 100%);
+}
+
+.zheng_admin_login {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(370px, 0.85fr);
+  width: min(980px, 100%);
+  min-height: 560px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #f9f5ea;
+  box-shadow: 0 40px 90px -30px rgba(10, 20, 14, 0.65);
+}
+
+.zheng_admin_login_panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 54px 48px;
+  overflow: hidden;
+  background:
+    radial-gradient(600px 320px at 82% 0%, rgba(194, 164, 109, 0.3), transparent 60%),
+    linear-gradient(150deg, #24382e, #31493a);
+  color: #f4eddd;
+}
+
+.zheng_admin_login_panel::after {
+  content: "茶";
+  position: absolute;
+  right: -18px;
+  bottom: -56px;
+  color: rgba(244, 237, 221, 0.06);
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 260px;
+  line-height: 1;
+}
+
+.zheng_admin_login_seal {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(216, 192, 141, 0.7);
+  border-radius: 14px;
+  color: #e3cd9c;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 30px;
+}
+
+.zheng_admin_login_kicker {
+  margin: 0;
+  color: rgba(244, 237, 221, 0.6);
+  font-size: 11px;
+  letter-spacing: 0.42em;
+}
+
+.zheng_admin_login_panel h1 {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.zheng_admin_login_desc {
+  max-width: 30em;
+  margin: 0;
+  color: rgba(244, 237, 221, 0.72);
+  font-size: 13.5px;
+  line-height: 2;
+}
+
+.zheng_admin_login_meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid rgba(244, 237, 221, 0.16);
+  list-style: none;
+}
+
+.zheng_admin_login_meta li {
+  display: flex;
+  gap: 12px;
+  color: rgba(244, 237, 221, 0.82);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+}
+
+.zheng_admin_login_meta em {
+  flex: 0 0 auto;
+  color: rgba(227, 205, 156, 0.85);
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: 0.18em;
+}
+
+.zheng_admin_login_card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 50px 46px;
+  background: #fdfaf3;
+}
+
+.zheng_admin_login_card h2 {
+  margin: 0;
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.zheng_admin_login_card_head p {
+  margin: 8px 0 0;
+  color: var(--zheng_admin_muted);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+}
+
+.zheng_admin_login_flash {
+  margin: 18px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(164, 72, 60, 0.25);
+  border-radius: 8px;
+  background: rgba(164, 72, 60, 0.08);
+  color: #a4483c;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.zheng_admin_login_form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.zheng_admin_login_submit {
+  width: 100%;
+  height: 44px;
+  margin-top: 4px;
+  font-size: 14px;
+  letter-spacing: 0.24em;
+}
+
+.zheng_admin_login_foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--zheng_admin_line);
+  color: var(--zheng_admin_muted);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+}
+
+.zheng_admin_login_foot a {
+  color: var(--zheng_admin_tea);
+  text-decoration: none;
+}
+
+.zheng_admin_login_foot a:hover {
+  text-decoration: underline;
+}
+
+/* ---------------- 动画 ---------------- */
+@keyframes zheng_admin_fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zheng_admin_pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes zheng_admin_toast_in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes zheng_admin_toast_out {
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 1200px) {
+  .zheng_admin_stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zheng_admin_charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1100px) {
+  .zheng_admin_header {
+    padding: 0 18px;
+  }
+
+  .zheng_admin_header_link {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --zheng_admin_sidebar_w: 76px;
+  }
+
+  .zheng_admin_sidebar {
+    padding-top: 14px;
+  }
+
+  .zheng_admin_nav a {
+    justify-content: center;
+    height: 48px;
+    margin: 4px 8px;
+    padding: 0;
+  }
+
+  .zheng_admin_nav_text,
+  .zheng_admin_sidebar_foot p,
+  .zheng_admin_sidebar_foot small,
+  .zheng_admin_nav_divider {
+    display: none;
+  }
+
+  .zheng_admin_sidebar_foot {
+    display: flex;
+    justify-content: center;
+    padding: 14px 0 4px;
+  }
+
+  .zheng_admin_sidebar_seal {
+    margin-bottom: 0;
+  }
+
+  .zheng_admin_main {
+    padding: 22px 18px 32px;
+  }
+
+  .zheng_admin_page_head h1 {
+    font-size: 24px;
+  }
+
+  .zheng_admin_login {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .zheng_admin_login_panel {
+    padding: 34px 32px;
+  }
+
+  .zheng_admin_login_panel::after {
+    font-size: 160px;
+  }
+
+  .zheng_admin_login_panel h1 {
+    font-size: 27px;
+  }
+
+  .zheng_admin_login_meta {
+    display: none;
+  }
+
+  .zheng_admin_login_card {
+    padding: 34px 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .zheng_admin_stats {
+    grid-template-columns: 1fr;
+  }
+
+  .zheng_admin_brand_text small {
+    display: none;
+  }
+
+  .zheng_admin_current span:last-child {
+    display: none;
+  }
+
+  .zheng_admin_current {
+    padding: 4px;
+    border: none;
+    background: transparent;
+  }
+
+  .zheng_admin_header_actions {
+    gap: 8px;
+  }
+
+  .zheng_admin_form_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zheng_admin_chart {
+    height: 280px;
+  }
+
+  .zheng_admin_login_body {
+    padding: 16px;
+  }
+
+  .zheng_admin_login_panel {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

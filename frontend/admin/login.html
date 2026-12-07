@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="茶韵 · 传统茶文化展示网站后台管理登录">
+  <title>管理员登录 · 茶韵后台</title>
+  <link rel="stylesheet" href="../css/zheng_admin.css">
+  <script src="../js/zheng_admin.js"></script>
+</head>
+<body class="zheng_admin_login_body">
+  <main class="zheng_admin_login">
+    <section class="zheng_admin_login_panel">
+      <span class="zheng_admin_login_seal">茶</span>
+      <p class="zheng_admin_login_kicker">CHA YUN · ADMIN CONSOLE</p>
+      <h1>茶韵后台管理</h1>
+      <p class="zheng_admin_login_desc">在这里维护茶品、分类与用户数据，查看站点收藏趋势。为保证数据安全，请使用具备管理员权限的账号登录。</p>
+      <ul class="zheng_admin_login_meta">
+        <li><em>项目</em>传统茶文化展示网页设计与实现</li>
+        <li><em>作者</em>郑雯迪 · 24001010525</li>
+        <li><em>技术</em>Node.js + Express · MySQL · 原生前端</li>
+      </ul>
+    </section>
+
+    <section class="zheng_admin_login_card">
+      <header class="zheng_admin_login_card_head">
+        <h2>管理员登录</h2>
+        <p>仅 role = admin 的账号可进入后台</p>
+      </header>
+
+      <p class="zheng_admin_login_flash" id="zheng_login_flash" hidden></p>
+
+      <form class="zheng_admin_login_form" id="zheng_login_form" novalidate>
+        <div class="zheng_admin_field">
+          <label class="zheng_admin_label" for="zheng_login_username">用户名<span class="zheng_admin_required">*</span></label>
+          <input class="zheng_admin_input" id="zheng_login_username" name="username" type="text" autocomplete="username" placeholder="请输入管理员用户名" maxlength="50">
+          <span class="zheng_admin_field_error" id="zheng_login_username_error" hidden></span>
+        </div>
+        <div class="zheng_admin_field">
+          <label class="zheng_admin_label" for="zheng_login_password">密码<span class="zheng_admin_required">*</span></label>
+          <input class="zheng_admin_input" id="zheng_login_password" name="password" type="password" autocomplete="current-password" placeholder="请输入登录密码" maxlength="50">
+          <span class="zheng_admin_field_error" id="zheng_login_password_error" hidden></span>
+        </div>
+        <p class="zheng_admin_form_error" id="zheng_login_error" hidden></p>
+        <button class="zheng_admin_btn zheng_admin_btn--primary zheng_admin_login_submit" id="zheng_login_submit" type="submit">登 录</button>
+      </form>
+
+      <footer class="zheng_admin_login_foot">
+        <a href="../index.html">← 返回前台首页</a>
+        <span>茶韵 · 后台管理</span>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var zheng_form = document.getElementById('zheng_login_form');
+      var zheng_username = document.getElementById('zheng_login_username');
+      var zheng_password = document.getElementById('zheng_login_password');
+      var zheng_submit = document.getElementById('zheng_login_submit');
+      var zheng_error_box = document.getElementById('zheng_login_error');
+      var zheng_flash_box = document.getElementById('zheng_login_flash');
+      var zheng_username_error = document.getElementById('zheng_login_username_error');
+      var zheng_password_error = document.getElementById('zheng_login_password_error');
+
+      function zheng_show_message(zheng_message) {
+        zheng_error_box.textContent = zheng_message;
+        zheng_error_box.hidden = false;
+      }
+
+      function zheng_hide_message() {
+        zheng_error_box.hidden = true;
+        zheng_error_box.textContent = '';
+      }
+
+      function zheng_show_field_error(zheng_input, zheng_error_el, zheng_message) {
+        zheng_input.classList.add('is-invalid');
+        zheng_error_el.textContent = zheng_message;
+        zheng_error_el.hidden = false;
+      }
+
+      function zheng_clear_field_error(zheng_input, zheng_error_el) {
+        zheng_input.classList.remove('is-invalid');
+        zheng_error_el.hidden = true;
+        zheng_error_el.textContent = '';
+      }
+
+      zheng_username.addEventListener('input', function () {
+        zheng_clear_field_error(zheng_username, zheng_username_error);
+      });
+      zheng_password.addEventListener('input', function () {
+        zheng_clear_field_error(zheng_password, zheng_password_error);
+      });
+
+      var zheng_flash = zheng_admin_consume_flash();
+      if (zheng_flash) {
+        zheng_flash_box.textContent = zheng_flash;
+        zheng_flash_box.hidden = false;
+      }
+
+      var zheng_current_user = zheng_admin_get_user();
+      if (zheng_current_user && zheng_current_user.role === 'admin' && zheng_admin_get_token()) {
+        zheng_flash_box.textContent = '当前已登录为管理员「' + zheng_current_user.username + '」，可直接进入仪表盘。';
+        zheng_flash_box.hidden = false;
+      }
+
+      zheng_form.addEventListener('submit', async function (zheng_event) {
+        zheng_event.preventDefault();
+        zheng_hide_message();
+        zheng_clear_field_error(zheng_username, zheng_username_error);
+        zheng_clear_field_error(zheng_password, zheng_password_error);
+
+        var zheng_name_value = zheng_username.value.trim();
+        var zheng_password_value = zheng_password.value;
+        var zheng_valid = true;
+
+        if (!zheng_name_value) {
+          zheng_show_field_error(zheng_username, zheng_username_error, '请填写用户名');
+          zheng_valid = false;
+        }
+        if (!zheng_password_value) {
+          zheng_show_field_error(zheng_password, zheng_password_error, '请填写密码');
+          zheng_valid = false;
+        }
+        if (!zheng_valid) {
+          (zheng_name_value ? zheng_password : zheng_username).focus();
+          return;
+        }
+
+        var zheng_old_text = zheng_submit.textContent;
+        zheng_submit.disabled = true;
+        zheng_submit.textContent = '登录中…';
+
+        try {
+          var zheng_result = await zheng_admin_request('/api/user/login', {
+            method: 'POST',
+            body: {
+              username: zheng_name_value,
+              password: zheng_password_value
+            }
+          });
+          var zheng_data = zheng_result.data || {};
+          if (!zheng_data.token || !zheng_data.user) {
+            throw new Error('登录响应缺少凭证信息');
+          }
+          if (zheng_data.user.role !== 'admin') {
+            zheng_admin_clear_login();
+            throw new Error('该账号不是管理员，无权进入后台');
+          }
+
+          zheng_admin_save_login(zheng_data.token, zheng_data.user);
+          console.log('[后台] 管理员登录成功：', zheng_data.user.username, zheng_data.user.role);
+          zheng_admin_toast('登录成功，正在进入后台…', 'success');
+          setTimeout(function () {
+            window.location.replace('index.html');
+          }, 500);
+        } catch (zheng_err) {
+          console.error('[后台] 登录失败：', zheng_err);
+          zheng_show_message(zheng_err.message || '登录失败，请稍后重试');
+          zheng_admin_toast(zheng_err.message || '登录失败', 'error');
+          zheng_submit.disabled = false;
+          zheng_submit.textContent = zheng_old_text;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

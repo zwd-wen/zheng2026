@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="茶韵后台管理仪表盘，展示分类、茶品、用户、收藏总量与趋势图表">
+  <title>仪表盘 · 茶韵后台</title>
+  <link rel="stylesheet" href="../css/zheng_admin.css">
+  <script src="../js/zheng_admin.js"></script>
+  <script>zheng_admin_guard();</script>
+</head>
+<body class="zheng_admin_body">
+  <div class="zheng_admin_shell">
+    <header class="zheng_admin_header">
+      <a class="zheng_admin_brand" href="index.html">
+        <span class="zheng_admin_brand_seal">茶</span>
+        <span class="zheng_admin_brand_text"><strong>茶韵 · 后台管理</strong><small>CHA YUN ADMIN CONSOLE</small></span>
+      </a>
+      <div class="zheng_admin_header_actions">
+        <span class="zheng_admin_current"><span class="zheng_admin_avatar" id="zheng_admin_avatar">A</span><span>当前管理员 <strong id="zheng_admin_name">—</strong></span></span>
+        <a class="zheng_admin_header_link" href="../index.html">返回前台</a>
+        <button class="zheng_admin_logout" id="zheng_admin_logout" type="button">退出登录</button>
+      </div>
+    </header>
+
+    <div class="zheng_admin_body_layout">
+      <aside class="zheng_admin_sidebar">
+        <nav class="zheng_admin_nav" aria-label="后台菜单">
+          <a href="index.html" data-zheng-menu="index"><span class="zheng_admin_nav_icon">仪</span><span class="zheng_admin_nav_text">仪表盘</span></a>
+          <a href="tea.html" data-zheng-menu="tea"><span class="zheng_admin_nav_icon">茶</span><span class="zheng_admin_nav_text">茶品管理</span></a>
+          <a href="category.html" data-zheng-menu="category"><span class="zheng_admin_nav_icon">类</span><span class="zheng_admin_nav_text">分类管理</span></a>
+          <a href="user.html" data-zheng-menu="user"><span class="zheng_admin_nav_icon">户</span><span class="zheng_admin_nav_text">用户管理</span></a>
+          <span class="zheng_admin_nav_divider"></span>
+          <a href="../index.html" class="zheng_admin_nav_exit"><span class="zheng_admin_nav_icon">返</span><span class="zheng_admin_nav_text">返回前台</span></a>
+        </nav>
+        <div class="zheng_admin_sidebar_foot">
+          <span class="zheng_admin_sidebar_seal">茶</span>
+          <p>郑雯迪 · 24001010525</p>
+          <small>传统茶文化展示网站</small>
+        </div>
+      </aside>
+
+      <main class="zheng_admin_main">
+        <div class="zheng_admin_main_inner">
+          <div class="zheng_admin_page_head">
+            <div>
+              <p class="zheng_admin_eyebrow">DASHBOARD</p>
+              <h1>仪表盘</h1>
+              <p class="zheng_admin_page_desc">站点数据总览：各分类茶品占比与近 7 天收藏趋势</p>
+            </div>
+            <div class="zheng_admin_page_actions">
+              <span class="zheng_admin_updated" id="zheng_dashboard_updated">正在加载数据…</span>
+              <button class="zheng_admin_btn zheng_admin_btn--ghost zheng_admin_btn--sm" id="zheng_dashboard_refresh" type="button">刷新数据</button>
+            </div>
+          </div>
+
+          <section class="zheng_admin_stats" aria-label="数据总览">
+            <article class="zheng_admin_stat" data-zheng-mark="类">
+              <span class="zheng_admin_stat_label">分类总数</span>
+              <strong class="zheng_admin_stat_value" id="zheng_stat_category">—</strong>
+              <p class="zheng_admin_stat_foot">茶类与器物分类</p>
+            </article>
+            <article class="zheng_admin_stat" data-zheng-mark="茶">
+              <span class="zheng_admin_stat_label">茶品总数</span>
+              <strong class="zheng_admin_stat_value" id="zheng_stat_tea">—</strong>
+              <p class="zheng_admin_stat_foot">已上架茶品条目</p>
+            </article>
+            <article class="zheng_admin_stat" data-zheng-mark="户">
+              <span class="zheng_admin_stat_label">用户总数</span>
+              <strong class="zheng_admin_stat_value" id="zheng_stat_user">—</strong>
+              <p class="zheng_admin_stat_foot">含管理员与普通用户</p>
+            </article>
+            <article class="zheng_admin_stat" data-zheng-mark="藏">
+              <span class="zheng_admin_stat_label">收藏总数</span>
+              <strong class="zheng_admin_stat_value" id="zheng_stat_favorite">—</strong>
+              <p class="zheng_admin_stat_foot">全站用户收藏记录</p>
+            </article>
+          </section>
+
+          <section class="zheng_admin_charts" aria-label="统计图表">
+            <article class="zheng_admin_panel zheng_admin_panel--chart">
+              <header class="zheng_admin_panel_head">
+                <div>
+                  <h2>各分类茶品数量占比</h2>
+                  <p>数据来源：/api/admin/stat/overview</p>
+                </div>
+              </header>
+              <div class="zheng_admin_chart" id="zheng_chart_pie">
+                <div class="zheng_admin_chart_state">正在加载图表…</div>
+              </div>
+            </article>
+
+            <article class="zheng_admin_panel zheng_admin_panel--chart">
+              <header class="zheng_admin_panel_head">
+                <div>
+                  <h2>近 7 天收藏趋势</h2>
+                  <p>按自然日统计收藏新增数量</p>
+                </div>
+              </header>
+              <div class="zheng_admin_chart" id="zheng_chart_line">
+                <div class="zheng_admin_chart_state">正在加载图表…</div>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="zheng_toast_stack" id="zheng_toast_stack"></div>
+
+  <script src="../js/echarts.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var zheng_pie_chart = null;
+      var zheng_line_chart = null;
+      var zheng_is_loading = false;
+
+      function zheng_set_stat(zheng_key, zheng_value) {
+        var zheng_el = document.getElementById('zheng_stat_' + zheng_key);
+        if (zheng_el) {
+          zheng_el.textContent = Number(zheng_value || 0).toLocaleString('zh-CN');
+        }
+      }
+
+      function zheng_chart_state(zheng_id, zheng_message, zheng_is_error) {
+        var zheng_el = document.getElementById(zheng_id);
+        if (!zheng_el) {
+          return;
+        }
+        zheng_el.innerHTML = '';
+        var zheng_state = document.createElement('div');
+        zheng_state.className = 'zheng_admin_chart_state' + (zheng_is_error ? ' zheng_admin_empty--error' : '');
+        zheng_state.textContent = zheng_message;
+        zheng_el.appendChild(zheng_state);
+      }
+
+      function zheng_render_pie(zheng_list) {
+        var zheng_el = document.getElementById('zheng_chart_pie');
+        if (!zheng_el) {
+          return;
+        }
+        if (zheng_pie_chart) {
+          zheng_pie_chart.dispose();
+          zheng_pie_chart = null;
+        }
+        zheng_el.innerHTML = '';
+        zheng_pie_chart = window.echarts.init(zheng_el);
+        var zheng_total = zheng_list.reduce(function (zheng_sum, zheng_row) {
+          return zheng_sum + (Number(zheng_row.value) || 0);
+        }, 0);
+        zheng_pie_chart.setOption({
+          color: ['#8a6a3f', '#a8845a', '#c2a46d', '#6a7f6a', '#4f6754', '#b5654f', '#d8c08d', '#7d8f7a'],
+          textStyle: {
+            fontFamily: 'PingFang SC, Microsoft YaHei, sans-serif'
+          },
+          title: {
+            text: String(zheng_total),
+            subtext: '茶品总数',
+            left: 'center',
+            top: '35%',
+            itemGap: 2,
+            textAlign: 'center',
+            textStyle: {
+              color: '#23352b',
+              fontFamily: 'Songti SC, SimSun, serif',
+              fontSize: 26,
+              fontWeight: 600
+            },
+            subtextStyle: {
+              color: '#7b8a7e',
+              fontSize: 11
+            }
+          },
+          tooltip: {
+            trigger: 'item',
+            formatter: '{b}：{c} 款（{d}%）',
+            backgroundColor: '#fffdf8',
+            borderColor: 'rgba(138, 106, 63, 0.25)',
+            borderWidth: 1,
+            textStyle: { color: '#33443a', fontSize: 12 }
+          },
+          legend: {
+            bottom: 0,
+            left: 'center',
+            type: 'scroll',
+            icon: 'circle',
+            itemWidth: 8,
+            itemHeight: 8,
+            itemGap: 12,
+            textStyle: { color: '#55685b', fontSize: 11 }
+          },
+          series: [
+            {
+              name: '茶品数量',
+              type: 'pie',
+              radius: ['42%', '66%'],
+              center: ['50%', '43%'],
+              minAngle: 2,
+              avoidLabelOverlap: true,
+              itemStyle: {
+                borderColor: '#fffdf8',
+                borderWidth: 2,
+                borderRadius: 6
+              },
+              label: {
+                color: '#55685b',
+                fontSize: 11,
+                formatter: '{b}'
+              },
+              labelLine: {
+                length: 8,
+                length2: 8,
+                lineStyle: { color: 'rgba(138, 106, 63, 0.4)' }
+              },
+              labelLayout: { hideOverlap: true },
+              data: zheng_list
+            }
+          ]
+        });
+      }
+
+      function zheng_render_line(zheng_list) {
+        var zheng_el = document.getElementById('zheng_chart_line');
+        if (!zheng_el) {
+          return;
+        }
+        if (zheng_line_chart) {
+          zheng_line_chart.dispose();
+          zheng_line_chart = null;
+        }
+        zheng_el.innerHTML = '';
+        zheng_line_chart = window.echarts.init(zheng_el);
+
+        var zheng_labels = zheng_list.map(function (zheng_item) {
+          return String(zheng_item.date || '').slice(5).replace('-', '/');
+        });
+        var zheng_counts = zheng_list.map(function (zheng_item) {
+          return Number(zheng_item.count) || 0;
+        });
+
+        zheng_line_chart.setOption({
+          color: ['#8a6a3f'],
+          textStyle: {
+            fontFamily: 'PingFang SC, Microsoft YaHei, sans-serif'
+          },
+          tooltip: {
+            trigger: 'axis',
+            backgroundColor: '#fffdf8',
+            borderColor: 'rgba(138, 106, 63, 0.25)',
+            borderWidth: 1,
+            textStyle: { color: '#33443a', fontSize: 12 },
+            formatter: function (zheng_params) {
+              var zheng_point = zheng_params && zheng_params[0];
+              if (!zheng_point) {
+                return '';
+              }
+              return zheng_point.axisValue + '<br/>收藏 ' + zheng_point.value + ' 次';
+            }
+          },
+          grid: {
+            top: 32,
+            right: 26,
+            bottom: 42,
+            left: 46
+          },
+          xAxis: {
+            type: 'category',
+            boundaryGap: false,
+            data: zheng_labels,
+            axisTick: { show: false },
+            axisLine: { lineStyle: { color: 'rgba(138, 106, 63, 0.35)' } },
+            axisLabel: { color: '#7b8a7e', fontSize: 11 }
+          },
+          yAxis: {
+            type: 'value',
+            minInterval: 1,
+            splitLine: { lineStyle: { color: 'rgba(138, 106, 63, 0.14)' } },
+            axisLabel: { color: '#7b8a7e', fontSize: 11 }
+          },
+          series: [
+            {
+              name: '收藏数',
+              type: 'line',
+              smooth: true,
+              symbol: 'circle',
+              symbolSize: 7,
+              data: zheng_counts,
+              lineStyle: { width: 3, color: '#8a6a3f' },
+              itemStyle: { color: '#8a6a3f', borderColor: '#fffdf8', borderWidth: 2 },
+              emphasis: { scale: 1.3 },
+              areaStyle: {
+                color: new window.echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  { offset: 0, color: 'rgba(194, 164, 109, 0.5)' },
+                  { offset: 1, color: 'rgba(194, 164, 109, 0.04)' }
+                ])
+              }
+            }
+          ]
+        });
+      }
+
+      async function zheng_load_overview() {
+        if (zheng_is_loading) {
+          return;
+        }
+        zheng_is_loading = true;
+        var zheng_refresh = document.getElementById('zheng_dashboard_refresh');
+        var zheng_updated = document.getElementById('zheng_dashboard_updated');
+        if (zheng_refresh) {
+          zheng_refresh.disabled = true;
+        }
+        if (zheng_updated) {
+          zheng_updated.textContent = '正在加载数据…';
+        }
+
+        try {
+          var zheng_result = await zheng_admin_request('/api/admin/stat/overview');
+          var zheng_data = zheng_result.data || {};
+          var zheng_totals = zheng_data.totals || {};
+          zheng_set_stat('category', zheng_totals.category);
+          zheng_set_stat('tea', zheng_totals.tea);
+          zheng_set_stat('user', zheng_totals.user);
+          zheng_set_stat('favorite', zheng_totals.favorite);
+
+          if (!window.echarts) {
+            console.error('[后台仪表盘] ECharts 未加载');
+            zheng_chart_state('zheng_chart_pie', 'ECharts 未加载，无法绘制图表', true);
+            zheng_chart_state('zheng_chart_line', 'ECharts 未加载，无法绘制图表', true);
+          } else {
+            var zheng_category_stats = zheng_data.categoryStats || [];
+            var zheng_trend = zheng_data.favoriteTrend || [];
+            if (zheng_category_stats.length) {
+              zheng_render_pie(zheng_category_stats);
+            } else {
+              zheng_chart_state('zheng_chart_pie', '暂无分类统计数据');
+            }
+            if (zheng_trend.length) {
+              zheng_render_line(zheng_trend);
+            } else {
+              zheng_chart_state('zheng_chart_line', '暂无收藏趋势数据');
+            }
+          }
+
+          if (zheng_updated) {
+            zheng_updated.textContent = '数据更新于 ' + zheng_admin_format_datetime(new Date(), true);
+          }
+        } catch (zheng_err) {
+          console.error('[后台仪表盘] 数据加载失败：', zheng_err);
+          ['category', 'tea', 'user', 'favorite'].forEach(function (zheng_key) {
+            var zheng_el = document.getElementById('zheng_stat_' + zheng_key);
+            if (zheng_el) {
+              zheng_el.textContent = '—';
+            }
+          });
+          zheng_chart_state('zheng_chart_pie', '统计数据加载失败', true);
+          zheng_chart_state('zheng_chart_line', '统计数据加载失败', true);
+          if (zheng_updated) {
+            zheng_updated.textContent = '数据加载失败';
+          }
+          zheng_admin_toast(zheng_err.message || '统计数据加载失败', 'error');
+        } finally {
+          zheng_is_loading = false;
+          if (zheng_refresh) {
+            zheng_refresh.disabled = false;
+          }
+        }
+      }
+
+      var zheng_resize_charts = zheng_admin_debounce(function () {
+        if (zheng_pie_chart) {
+          zheng_pie_chart.resize();
+        }
+        if (zheng_line_chart) {
+          zheng_line_chart.resize();
+        }
+      }, 120);
+
+      document.addEventListener('DOMContentLoaded', function () {
+        window.addEventListener('resize', zheng_resize_charts);
+        var zheng_refresh = document.getElementById('zheng_dashboard_refresh');
+        if (zheng_refresh) {
+          zheng_refresh.addEventListener('click', zheng_load_overview);
+        }
+        zheng_load_overview();
+      });
+    })();
+  </script>
+</body>
+</html>

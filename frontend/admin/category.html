@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="茶韵后台分类管理，支持搜索、分页、新增、编辑与删除">
+  <title>分类管理 · 茶韵后台</title>
+  <link rel="stylesheet" href="../css/zheng_admin.css">
+  <script src="../js/zheng_admin.js"></script>
+  <script>zheng_admin_guard();</script>
+</head>
+<body class="zheng_admin_body">
+  <div class="zheng_admin_shell">
+    <header class="zheng_admin_header">
+      <a class="zheng_admin_brand" href="index.html">
+        <span class="zheng_admin_brand_seal">茶</span>
+        <span class="zheng_admin_brand_text"><strong>茶韵 · 后台管理</strong><small>CHA YUN ADMIN CONSOLE</small></span>
+      </a>
+      <div class="zheng_admin_header_actions">
+        <span class="zheng_admin_current"><span class="zheng_admin_avatar" id="zheng_admin_avatar">A</span><span>当前管理员 <strong id="zheng_admin_name">—</strong></span></span>
+        <a class="zheng_admin_header_link" href="../index.html">返回前台</a>
+        <button class="zheng_admin_logout" id="zheng_admin_logout" type="button">退出登录</button>
+      </div>
+    </header>
+
+    <div class="zheng_admin_body_layout">
+      <aside class="zheng_admin_sidebar">
+        <nav class="zheng_admin_nav" aria-label="后台菜单">
+          <a href="index.html" data-zheng-menu="index"><span class="zheng_admin_nav_icon">仪</span><span class="zheng_admin_nav_text">仪表盘</span></a>
+          <a href="tea.html" data-zheng-menu="tea"><span class="zheng_admin_nav_icon">茶</span><span class="zheng_admin_nav_text">茶品管理</span></a>
+          <a href="category.html" data-zheng-menu="category"><span class="zheng_admin_nav_icon">类</span><span class="zheng_admin_nav_text">分类管理</span></a>
+          <a href="user.html" data-zheng-menu="user"><span class="zheng_admin_nav_icon">户</span><span class="zheng_admin_nav_text">用户管理</span></a>
+          <span class="zheng_admin_nav_divider"></span>
+          <a href="../index.html" class="zheng_admin_nav_exit"><span class="zheng_admin_nav_icon">返</span><span class="zheng_admin_nav_text">返回前台</span></a>
+        </nav>
+        <div class="zheng_admin_sidebar_foot">
+          <span class="zheng_admin_sidebar_seal">茶</span>
+          <p>郑雯迪 · 24001010525</p>
+          <small>传统茶文化展示网站</small>
+        </div>
+      </aside>
+
+      <main class="zheng_admin_main">
+        <div class="zheng_admin_main_inner">
+          <div class="zheng_admin_page_head">
+            <div>
+              <p class="zheng_admin_eyebrow">CATEGORY MANAGEMENT</p>
+              <h1>分类管理</h1>
+              <p class="zheng_admin_page_desc">维护茶类分类的名称、标识、简介与排序</p>
+            </div>
+          </div>
+
+          <div class="zheng_admin_toolbar">
+            <div class="zheng_admin_search">
+              <input class="zheng_admin_input" id="zheng_category_search" type="search" placeholder="搜索分类名称 / 标识" autocomplete="off">
+            </div>
+            <button class="zheng_admin_btn zheng_admin_btn--primary" id="zheng_category_add" type="button">+ 新增分类</button>
+          </div>
+
+          <section class="zheng_admin_panel zheng_admin_panel--table">
+            <div class="zheng_admin_table_wrap">
+              <table class="zheng_admin_table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>名称</th>
+                    <th>简介</th>
+                    <th>茶品数</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="zheng_category_tbody">
+                  <tr><td colspan="5"><div class="zheng_admin_empty">正在加载…</div></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="zheng_pager" id="zheng_category_pager"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="zheng_toast_stack" id="zheng_toast_stack"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var zheng_state = {
+        page: 1,
+        size: 10,
+        kw: '',
+        total: 0,
+        totalPages: 0,
+        list: []
+      };
+      var zheng_counts = {};
+      var zheng_tbody = null;
+      var zheng_pager = null;
+      var zheng_search = null;
+
+      function zheng_render_rows() {
+        if (!zheng_state.list.length) {
+          zheng_tbody.innerHTML = '<tr><td colspan="5"><div class="zheng_admin_empty">' +
+            (zheng_state.kw ? '没有找到匹配的分类' : '暂无分类数据') +
+            '</div></td></tr>';
+          return;
+        }
+
+        zheng_tbody.innerHTML = zheng_state.list.map(function (zheng_item) {
+          var zheng_count = zheng_counts[Number(zheng_item.id)];
+          var zheng_count_text = zheng_count === undefined ? '—' : zheng_count + ' 款';
+          return '<tr>' +
+            '<td class="zheng_admin_cell_id">' + zheng_admin_escape(zheng_item.id) + '</td>' +
+            '<td><div class="zheng_admin_cell_title">' + zheng_admin_escape(zheng_item.name) + '</div>' +
+              '<div class="zheng_admin_cell_sub">' + zheng_admin_escape(zheng_item.slug || '—') + '</div></td>' +
+            '<td><div class="zheng_admin_cell_intro">' + zheng_admin_escape(zheng_item.intro || '—') + '</div></td>' +
+            '<td>' + zheng_admin_escape(zheng_count_text) + '</td>' +
+            '<td><div class="zheng_admin_table_action">' +
+              '<button type="button" class="zheng_admin_link_btn" data-zheng-action="edit" data-zheng-id="' + zheng_admin_escape(zheng_item.id) + '">编辑</button>' +
+              '<button type="button" class="zheng_admin_link_btn zheng_admin_link_btn--danger" data-zheng-action="delete" data-zheng-id="' + zheng_admin_escape(zheng_item.id) + '">删除</button>' +
+            '</div></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function zheng_render_pager() {
+        zheng_admin_render_pager(zheng_pager, {
+          page: zheng_state.page,
+          total: zheng_state.total,
+          totalPages: zheng_state.totalPages,
+          onChange: function (zheng_next_page) {
+            zheng_state.page = zheng_next_page;
+            zheng_load_list();
+          }
+        });
+      }
+
+      async function zheng_load_counts() {
+        try {
+          var zheng_result = await zheng_admin_request('/api/category/list');
+          zheng_counts = {};
+          ((zheng_result.data && zheng_result.data.list) || []).forEach(function (zheng_category) {
+            zheng_counts[Number(zheng_category.id)] = Number(zheng_category.teaCount) || 0;
+          });
+        } catch (zheng_err) {
+          console.error('[后台分类] 茶品数量加载失败：', zheng_err);
+          zheng_counts = {};
+        }
+      }
+
+      async function zheng_load_list() {
+        zheng_tbody.innerHTML = '<tr><td colspan="5"><div class="zheng_admin_empty">正在加载…</div></td></tr>';
+        try {
+          var zheng_query = '/api/admin/category/list?page=' + zheng_state.page + '&size=' + zheng_state.size;
+          if (zheng_state.kw) {
+            zheng_query += '&kw=' + encodeURIComponent(zheng_state.kw);
+          }
+          var zheng_result = await zheng_admin_request(zheng_query);
+          var zheng_data = zheng_result.data || {};
+          zheng_state.list = zheng_data.list || [];
+          zheng_state.total = Number(zheng_data.total) || 0;
+          zheng_state.totalPages = Number(zheng_data.totalPages) || 0;
+          if (zheng_state.totalPages > 0 && zheng_state.page > zheng_state.totalPages) {
+            zheng_state.page = zheng_state.totalPages;
+            return zheng_load_list();
+          }
+          zheng_render_rows();
+        } catch (zheng_err) {
+          console.error('[后台分类] 列表加载失败：', zheng_err);
+          zheng_tbody.innerHTML = '<tr><td colspan="5"><div class="zheng_admin_empty zheng_admin_empty--error">' +
+            zheng_admin_escape(zheng_err.message || '分类列表加载失败') +
+            '</div></td></tr>';
+        }
+        zheng_render_pager();
+      }
+
+      function zheng_open_category_form(zheng_item) {
+        var zheng_is_edit = !!zheng_item;
+        zheng_admin_form_modal({
+          title: zheng_is_edit ? '编辑分类 · ' + zheng_item.name : '新增分类',
+          submitText: zheng_is_edit ? '保存修改' : '创建分类',
+          values: {
+            name: zheng_item ? zheng_item.name : '',
+            slug: zheng_item ? zheng_item.slug : '',
+            sort: zheng_item ? zheng_item.sort : 0,
+            cover: zheng_item ? zheng_item.cover : '',
+            intro: zheng_item ? zheng_item.intro : ''
+          },
+          fields: [
+            { name: 'name', label: '分类名称', required: true, placeholder: '如：绿茶', maxlength: 30 },
+            { name: 'slug', label: '分类标识', required: true, placeholder: '如：green-tea', maxlength: 50, hint: '小写英文与短横线，全站唯一' },
+            { name: 'sort', label: '排序值', type: 'number', min: 0, step: 1, hint: '数字越小越靠前' },
+            { name: 'cover', label: '封面图片地址', placeholder: '/images/xxx.jpg' },
+            { name: 'intro', label: '分类简介', type: 'textarea', rows: 3, maxlength: 500 }
+          ],
+          onSubmit: async function (zheng_values) {
+            var zheng_payload = {
+              name: zheng_values.name,
+              slug: zheng_values.slug,
+              sort: Number(zheng_values.sort) || 0,
+              cover: zheng_values.cover,
+              intro: zheng_values.intro
+            };
+            var zheng_result = await zheng_admin_request(
+              zheng_is_edit ? '/api/admin/category/' + zheng_item.id : '/api/admin/category',
+              {
+                method: zheng_is_edit ? 'PUT' : 'POST',
+                body: zheng_payload
+              }
+            );
+            zheng_admin_toast(zheng_result.msg || (zheng_is_edit ? '修改分类成功' : '新增分类成功'), 'success');
+            if (!zheng_is_edit) {
+              zheng_state.page = 1;
+            }
+            await zheng_load_counts();
+            await zheng_load_list();
+          }
+        });
+      }
+
+      async function zheng_delete_category(zheng_item) {
+        var zheng_confirmed = await zheng_admin_confirm({
+          title: '删除分类',
+          message: '确定删除分类「' + zheng_item.name + '」吗？该分类下的茶品会一并移除，操作不可恢复。',
+          confirmText: '确认删除',
+          danger: true
+        });
+        if (!zheng_confirmed) {
+          return;
+        }
+        try {
+          var zheng_result = await zheng_admin_request('/api/admin/category/' + zheng_item.id, { method: 'DELETE' });
+          zheng_admin_toast(zheng_result.msg || '删除分类成功', 'success');
+          await zheng_load_counts();
+          await zheng_load_list();
+        } catch (zheng_err) {
+          console.error('[后台分类] 删除失败：', zheng_err);
+          zheng_admin_toast(zheng_err.message || '删除分类失败', 'error');
+        }
+      }
+
+      function zheng_apply_search() {
+        var zheng_next_kw = zheng_search.value.trim();
+        if (zheng_next_kw === zheng_state.kw) {
+          return;
+        }
+        zheng_state.kw = zheng_next_kw;
+        zheng_state.page = 1;
+        zheng_load_list();
+      }
+
+      document.addEventListener('DOMContentLoaded', async function () {
+        zheng_tbody = document.getElementById('zheng_category_tbody');
+        zheng_pager = document.getElementById('zheng_category_pager');
+        zheng_search = document.getElementById('zheng_category_search');
+
+        document.getElementById('zheng_category_add').addEventListener('click', function () {
+          zheng_open_category_form(null);
+        });
+
+        zheng_search.addEventListener('input', zheng_admin_debounce(zheng_apply_search, 400));
+        zheng_search.addEventListener('search', zheng_apply_search);
+
+        zheng_tbody.addEventListener('click', function (zheng_event) {
+          var zheng_button = zheng_event.target.closest('[data-zheng-action]');
+          if (!zheng_button) {
+            return;
+          }
+          var zheng_id = Number(zheng_button.getAttribute('data-zheng-id'));
+          var zheng_item = null;
+          zheng_state.list.forEach(function (zheng_row) {
+            if (Number(zheng_row.id) === zheng_id) {
+              zheng_item = zheng_row;
+            }
+          });
+          if (!zheng_item) {
+            return;
+          }
+          if (zheng_button.getAttribute('data-zheng-action') === 'edit') {
+            zheng_open_category_form(zheng_item);
+          } else {
+            zheng_delete_category(zheng_item);
+          }
+        });
+
+        await zheng_load_counts();
+        await zheng_load_list();
+      });
+    })();
+  </script>
+</body>
+</html>
