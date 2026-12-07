@@ -30,7 +30,7 @@
     return zheng_tip;
   }
 
-  // ---------------- 茶类导航 ----------------
+  // ---------------- 茶类带 ----------------
   function zheng_render_categories(zheng_list) {
     if (!zheng_cat_list_el) return;
     zheng_cat_list_el.innerHTML = '';
@@ -39,16 +39,20 @@
       if (zheng_cat_total_el) zheng_cat_total_el.textContent = '0 类';
       return;
     }
+    var zheng_total_tea = 0;
     zheng_list.forEach(function (zheng_cat) {
-      var zheng_link = document.createElement('a');
-      zheng_link.className = 'zheng_cat_item';
-      zheng_link.href = 'list.html?categoryId=' + encodeURIComponent(zheng_cat.id);
+      var zheng_count_num = Number(zheng_cat.teaCount) || 0;
+      zheng_total_tea += zheng_count_num;
 
-      var zheng_thumb = document.createElement('span');
-      zheng_thumb.className = 'zheng_cat_thumb';
-      if (zheng_cat.cover) {
-        zheng_thumb.style.backgroundImage = 'url("' + zheng_cat.cover + '")';
+      var zheng_link = document.createElement('a');
+      zheng_link.className = 'zheng_cat_card';
+      zheng_link.href = 'list.html?categoryId=' + encodeURIComponent(zheng_cat.id);
+      if (zheng_cat.slug) {
+        zheng_link.setAttribute('data-slug', zheng_cat.slug);
       }
+
+      var zheng_icon = document.createElement('span');
+      zheng_icon.className = 'zheng_cat_icon';
 
       var zheng_name = document.createElement('span');
       zheng_name.className = 'zheng_cat_name';
@@ -56,15 +60,15 @@
 
       var zheng_count = document.createElement('span');
       zheng_count.className = 'zheng_cat_count';
-      zheng_count.textContent = zheng_cat.teaCount + ' 款';
+      zheng_count.textContent = zheng_count_num + ' 款';
 
-      zheng_link.appendChild(zheng_thumb);
+      zheng_link.appendChild(zheng_icon);
       zheng_link.appendChild(zheng_name);
       zheng_link.appendChild(zheng_count);
       zheng_cat_list_el.appendChild(zheng_link);
     });
     if (zheng_cat_total_el) {
-      zheng_cat_total_el.textContent = zheng_list.length + ' 类';
+      zheng_cat_total_el.textContent = zheng_list.length + ' 类 · 共 ' + zheng_total_tea + ' 款';
     }
   }
 
@@ -156,12 +160,17 @@
       var zheng_mask = document.createElement('span');
       zheng_mask.className = 'zheng_slide_mask';
 
+      var zheng_top = document.createElement('span');
+      zheng_top.className = 'zheng_slide_top';
+      var zheng_top_icon = document.createElement('i');
+      zheng_top_icon.className = 'zheng_icon zheng_icon_cup';
+      var zheng_top_text = document.createElement('span');
+      zheng_top_text.textContent = zheng_tea.categoryName || '当季茶品';
+      zheng_top.appendChild(zheng_top_icon);
+      zheng_top.appendChild(zheng_top_text);
+
       var zheng_body = document.createElement('span');
       zheng_body.className = 'zheng_slide_body';
-
-      var zheng_cat = document.createElement('span');
-      zheng_cat.className = 'zheng_slide_cat';
-      zheng_cat.textContent = zheng_tea.categoryName || '茶品';
 
       var zheng_title = document.createElement('span');
       zheng_title.className = 'zheng_slide_title';
@@ -175,13 +184,13 @@
       zheng_more.className = 'zheng_slide_more';
       zheng_more.textContent = '阅读全文 →';
 
-      zheng_body.appendChild(zheng_cat);
       zheng_body.appendChild(zheng_title);
       zheng_body.appendChild(zheng_desc);
       zheng_body.appendChild(zheng_more);
 
       zheng_slide.appendChild(zheng_bg);
       zheng_slide.appendChild(zheng_mask);
+      zheng_slide.appendChild(zheng_top);
       zheng_slide.appendChild(zheng_body);
       zheng_carousel_track_el.appendChild(zheng_slide);
     });
@@ -213,7 +222,16 @@
     }
   }
 
-  // ---------------- 精选推荐 ----------------
+  // ---------------- 精选茶品 ----------------
+  function zheng_format_views(zheng_views) {
+    var zheng_num = Number(zheng_views) || 0;
+    try {
+      return zheng_num.toLocaleString('zh-CN');
+    } catch (zheng_err) {
+      return String(zheng_num);
+    }
+  }
+
   function zheng_render_featured(zheng_list) {
     if (!zheng_feature_grid_el) return;
     zheng_feature_grid_el.innerHTML = '';
@@ -237,14 +255,16 @@
       zheng_img.src = zheng_tea.cover || '/images/tea_garden_morning.jpg';
       zheng_img.alt = zheng_tea.title || '茶品封面';
       zheng_img.loading = 'lazy';
-      zheng_cover.appendChild(zheng_img);
-
-      var zheng_body = document.createElement('div');
-      zheng_body.className = 'zheng_feature_body';
 
       var zheng_cat = document.createElement('span');
       zheng_cat.className = 'zheng_feature_cat';
-      zheng_cat.textContent = zheng_tea.categoryName || '';
+      zheng_cat.textContent = zheng_tea.categoryName || '茶品';
+
+      zheng_cover.appendChild(zheng_img);
+      zheng_cover.appendChild(zheng_cat);
+
+      var zheng_body = document.createElement('div');
+      zheng_body.className = 'zheng_feature_body';
 
       var zheng_title = document.createElement('h3');
       zheng_title.className = 'zheng_feature_title';
@@ -254,26 +274,20 @@
       zheng_desc.className = 'zheng_feature_desc';
       zheng_desc.textContent = zheng_tea.summary || zheng_tea.subtitle || '';
 
-      var zheng_tags = document.createElement('div');
-      zheng_tags.className = 'zheng_feature_tags';
-      (zheng_tea.tags || []).slice(0, 3).forEach(function (zheng_tag) {
-        var zheng_tag_el = document.createElement('span');
-        zheng_tag_el.className = 'zheng_tag';
-        zheng_tag_el.textContent = zheng_tag;
-        zheng_tags.appendChild(zheng_tag_el);
-      });
+      var zheng_meta = document.createElement('div');
+      zheng_meta.className = 'zheng_feature_meta';
+      zheng_meta.textContent = zheng_format_views(zheng_tea.views) + ' 阅读';
 
-      zheng_body.appendChild(zheng_cat);
       zheng_body.appendChild(zheng_title);
       zheng_body.appendChild(zheng_desc);
-      zheng_body.appendChild(zheng_tags);
+      zheng_body.appendChild(zheng_meta);
       zheng_card.appendChild(zheng_cover);
       zheng_card.appendChild(zheng_body);
       zheng_feature_grid_el.appendChild(zheng_card);
     });
 
     if (zheng_feature_count_el) {
-      zheng_feature_count_el.textContent = '共 ' + zheng_list.length + ' 款';
+      zheng_feature_count_el.textContent = '共 ' + zheng_list.length + ' 款 · 编辑推荐';
     }
   }
 

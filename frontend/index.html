@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="茶韵 · 传统茶文化展示网页设计与实现（自选项目），PC 端首页">
   <title>茶韵 · 传统茶文化展示网站</title>
+  <link rel="icon" href="images/tea_ceremony.jpg">
   <link rel="stylesheet" href="css/zheng_main.css">
   <link rel="stylesheet" href="css/zheng_common.css">
   <link rel="stylesheet" href="css/zheng_index.css">
@@ -30,41 +31,23 @@
   </header>
 
   <main class="zheng_page zheng_home">
-    <section class="zheng_home_intro">
-      <p class="zheng_eyebrow"><span>自选项目</span>传统茶文化展示网页设计与实现</p>
-      <div class="zheng_home_intro_main">
-        <div class="zheng_home_intro_text">
-          <h1 class="zheng_home_title">茶<span>韵</span></h1>
-          <p class="zheng_home_slogan">一盏清茶，半卷闲书。以原生网页技术梳理中国茶的产地、品类与冲泡之道，让千年茶事在屏幕之间缓缓舒展。</p>
+    <section class="zheng_home_hero">
+      <div class="zheng_home_text">
+        <p class="zheng_home_eyebrow"><span class="zheng_home_pill"><i class="zheng_icon zheng_icon_cup"></i>PC</span>传统茶文化展示</p>
+        <h1 class="zheng_home_title">一盏茶，见<span>山河</span></h1>
+        <p class="zheng_home_desc">取一撮春芽，注一壶山泉。茶韵以原生网页技术梳理中国茶的产地、品类与冲泡之道，在宣纸与墨绿之间，让千年茶事于屏幕之上缓缓舒展。</p>
+        <div class="zheng_home_actions">
+          <a class="zheng_btn" href="list.html">开始品鉴</a>
+          <a class="zheng_btn zheng_btn--ghost" href="about.html">了解茶韵</a>
         </div>
-        <ul class="zheng_meta zheng_home_meta">
-          <li><em>姓名</em>郑雯迪</li>
-          <li><em>学号</em>24001010525</li>
-          <li><em>项目名称</em>传统茶文化展示网页设计与实现</li>
-          <li><em>项目类别</em>自选</li>
+        <ul class="zheng_home_stats">
+          <li><strong>8</strong><span>茶类</span></li>
+          <li><strong>15</strong><span>茶品</span></li>
+          <li><strong>25</strong><span>接口</span></li>
         </ul>
       </div>
-    </section>
 
-    <section class="zheng_home_grid">
-      <aside class="zheng_home_aside">
-        <div class="zheng_cat_panel">
-          <div class="zheng_aside_head">
-            <h2>茶类导航</h2>
-            <span id="zheng_cat_total">加载中</span>
-          </div>
-          <nav class="zheng_cat_list" id="zheng_cat_list" aria-label="茶类导航">
-            <span class="zheng_skeleton zheng_cat_skeleton"></span>
-            <span class="zheng_skeleton zheng_cat_skeleton"></span>
-            <span class="zheng_skeleton zheng_cat_skeleton"></span>
-            <span class="zheng_skeleton zheng_cat_skeleton"></span>
-            <span class="zheng_skeleton zheng_cat_skeleton"></span>
-            <span class="zheng_skeleton zheng_cat_skeleton"></span>
-          </nav>
-        </div>
-      </aside>
-
-      <div class="zheng_home_stage">
+      <div class="zheng_home_visual">
         <section class="zheng_carousel" id="zheng_carousel" aria-label="茶品轮播">
           <div class="zheng_carousel_status" id="zheng_carousel_status">正在加载轮播茶品…</div>
           <div class="zheng_carousel_track" id="zheng_carousel_track"></div>
@@ -72,105 +55,78 @@
           <button class="zheng_carousel_arrow zheng_carousel_arrow--next" id="zheng_carousel_next" type="button" aria-label="下一张">›</button>
           <div class="zheng_carousel_dots" id="zheng_carousel_dots"></div>
         </section>
+      </div>
+    </section>
 
-        <section class="zheng_home_featured">
-          <div class="zheng_section_head">
-            <h2>精选推荐</h2>
-            <span class="zheng_count" id="zheng_feature_count">正在加载</span>
-          </div>
-          <div class="zheng_feature_grid" id="zheng_feature_grid">
-            <div class="zheng_skeleton zheng_feature_skeleton"></div>
-            <div class="zheng_skeleton zheng_feature_skeleton"></div>
-            <div class="zheng_skeleton zheng_feature_skeleton"></div>
-            <div class="zheng_skeleton zheng_feature_skeleton"></div>
-          </div>
-        </section>
+    <section class="zheng_home_cats">
+      <div class="zheng_section_head"><h2>茶类一览</h2><span class="zheng_count" id="zheng_cat_total">加载中</span></div>
+      <div class="zheng_cat_band" id="zheng_cat_list" aria-label="茶类导航">
+        <span class="zheng_skeleton zheng_cat_skeleton"></span>
+        <span class="zheng_skeleton zheng_cat_skeleton"></span>
+        <span class="zheng_skeleton zheng_cat_skeleton"></span>
+        <span class="zheng_skeleton zheng_cat_skeleton"></span>
+        <span class="zheng_skeleton zheng_cat_skeleton"></span>
+        <span class="zheng_skeleton zheng_cat_skeleton"></span>
+        <span class="zheng_skeleton zheng_cat_skeleton"></span>
+        <span class="zheng_skeleton zheng_cat_skeleton"></span>
+      </div>
+    </section>
+
+    <section class="zheng_home_featured">
+      <div class="zheng_section_head"><h2>精选茶品</h2><span class="zheng_count" id="zheng_feature_count">正在加载</span></div>
+      <div class="zheng_feature_grid" id="zheng_feature_grid">
+        <div class="zheng_skeleton zheng_feature_skeleton"></div>
+        <div class="zheng_skeleton zheng_feature_skeleton"></div>
+        <div class="zheng_skeleton zheng_feature_skeleton"></div>
+        <div class="zheng_skeleton zheng_feature_skeleton"></div>
       </div>
     </section>
 
     <section class="zheng_home_pages">
-      <div class="zheng_section_head">
-        <h2>全站页面</h2>
-        <span class="zheng_count">PC 端 · 共 12 个页面</span>
-      </div>
+      <div class="zheng_section_head"><h2>全站页面</h2><span class="zheng_count">PC 端 · 共 12 个页面</span></div>
       <div class="zheng_page_grid">
-        <a class="zheng_page_card" href="index.html">
-          <span class="zheng_page_no">01</span>
-          <span class="zheng_page_name">首页</span>
-          <span class="zheng_page_path">index.html</span>
-          <span class="zheng_page_status zheng_page_status--done">已完成</span>
-        </a>
-        <a class="zheng_page_card" href="list.html">
-          <span class="zheng_page_no">02</span>
-          <span class="zheng_page_name">茶品列表</span>
-          <span class="zheng_page_path">list.html</span>
-          <span class="zheng_page_status zheng_page_status--todo">规划中</span>
-        </a>
-        <a class="zheng_page_card" href="detail.html?id=1">
-          <span class="zheng_page_no">03</span>
-          <span class="zheng_page_name">茶品详情</span>
-          <span class="zheng_page_path">detail.html?id=1</span>
-          <span class="zheng_page_status zheng_page_status--todo">规划中</span>
-        </a>
-        <a class="zheng_page_card" href="search.html">
-          <span class="zheng_page_no">04</span>
-          <span class="zheng_page_name">搜索</span>
-          <span class="zheng_page_path">search.html</span>
-          <span class="zheng_page_status zheng_page_status--todo">规划中</span>
-        </a>
-        <a class="zheng_page_card" href="news.html">
-          <span class="zheng_page_no">05</span>
-          <span class="zheng_page_name">茶讯</span>
-          <span class="zheng_page_path">news.html</span>
-          <span class="zheng_page_status zheng_page_status--done">已完成</span>
-        </a>
-        <a class="zheng_page_card" href="gallery.html">
-          <span class="zheng_page_no">06</span>
-          <span class="zheng_page_name">茶图</span>
-          <span class="zheng_page_path">gallery.html</span>
-          <span class="zheng_page_status zheng_page_status--done">已完成</span>
-        </a>
-        <a class="zheng_page_card" href="login.html">
-          <span class="zheng_page_no">07</span>
-          <span class="zheng_page_name">登录</span>
-          <span class="zheng_page_path">login.html</span>
-          <span class="zheng_page_status zheng_page_status--todo">规划中</span>
-        </a>
-        <a class="zheng_page_card" href="register.html">
-          <span class="zheng_page_no">08</span>
-          <span class="zheng_page_name">注册</span>
-          <span class="zheng_page_path">register.html</span>
-          <span class="zheng_page_status zheng_page_status--todo">规划中</span>
-        </a>
-        <a class="zheng_page_card" href="profile.html">
-          <span class="zheng_page_no">09</span>
-          <span class="zheng_page_name">个人中心</span>
-          <span class="zheng_page_path">profile.html</span>
-          <span class="zheng_page_status zheng_page_status--todo">规划中</span>
-        </a>
-        <a class="zheng_page_card" href="about.html">
-          <span class="zheng_page_no">10</span>
-          <span class="zheng_page_name">关于项目</span>
-          <span class="zheng_page_path">about.html</span>
-          <span class="zheng_page_status zheng_page_status--done">已完成</span>
-        </a>
-        <a class="zheng_page_card" href="database.html">
-          <span class="zheng_page_no">11</span>
-          <span class="zheng_page_name">数据库工具</span>
-          <span class="zheng_page_path">database.html</span>
-          <span class="zheng_page_status zheng_page_status--done">已完成</span>
-        </a>
-        <a class="zheng_page_card" href="admin/index.html">
-          <span class="zheng_page_no">12</span>
-          <span class="zheng_page_name">后台管理</span>
-          <span class="zheng_page_path">admin/index.html</span>
-          <span class="zheng_page_status zheng_page_status--todo">规划中</span>
-        </a>
+        <a class="zheng_page_card" data-page="index" href="index.html"><span class="zheng_page_icon"></span><span class="zheng_page_name">首页</span><span class="zheng_page_status zheng_page_status--done">已完成</span></a>
+        <a class="zheng_page_card" data-page="list" href="list.html"><span class="zheng_page_icon"></span><span class="zheng_page_name">茶品列表</span><span class="zheng_page_status zheng_page_status--done">已完成</span></a>
+        <a class="zheng_page_card" data-page="detail" href="detail.html?id=1"><span class="zheng_page_icon"></span><span class="zheng_page_name">茶品详情</span><span class="zheng_page_status zheng_page_status--done">已完成</span></a>
+        <a class="zheng_page_card" data-page="search" href="search.html"><span class="zheng_page_icon"></span><span class="zheng_page_name">搜索</span><span class="zheng_page_status zheng_page_status--done">已完成</span></a>
+        <a class="zheng_page_card" data-page="news" href="news.html"><span class="zheng_page_icon"></span><span class="zheng_page_name">茶讯</span><span class="zheng_page_status zheng_page_status--done">已完成</span></a>
+        <a class="zheng_page_card" data-page="gallery" href="gallery.html"><span class="zheng_page_icon"></span><span class="zheng_page_name">茶图</span><span class="zheng_page_status zheng_page_status--done">已完成</span></a>
+        <a class="zheng_page_card" data-page="login" href="login.html"><span class="zheng_page_icon"></span><span class="zheng_page_name">登录</span><span class="zheng_page_status zheng_page_status--done">已完成</span></a>
+        <a class="zheng_page_card" data-page="register" href="register.html"><span class="zheng_page_icon"></span><span class="zheng_page_name">注册</span><span class="zheng_page_status zheng_page_status--done">已完成</span></a>
+        <a class="zheng_page_card" data-page="profile" href="profile.html"><span class="zheng_page_icon"></span><span class="zheng_page_name">个人中心</span><span class="zheng_page_status zheng_page_status--done">已完成</span></a>
+        <a class="zheng_page_card" data-page="about" href="about.html"><span class="zheng_page_icon"></span><span class="zheng_page_name">关于项目</span><span class="zheng_page_status zheng_page_status--done">已完成</span></a>
+        <a class="zheng_page_card" data-page="database" href="database.html"><span class="zheng_page_icon"></span><span class="zheng_page_name">数据库工具</span><span class="zheng_page_status zheng_page_status--done">已完成</span></a>
+        <a class="zheng_page_card" data-page="admin" href="admin/index.html"><span class="zheng_page_icon"></span><span class="zheng_page_name">后台管理</span><span class="zheng_page_status zheng_page_status--done">已完成</span></a>
       </div>
     </section>
   </main>
 
-  <footer class="zheng_footer_pc"><div class="zheng_footer_inner"><p>茶韵 · 传统茶文化展示网页设计与实现</p><p><a href="about.html">关于项目</a> · <a href="database.html">数据库工具</a> · <a href="admin/index.html">后台管理</a> · 郑雯迪 · 24001010525</p></div></footer>
+  <footer class="zheng_footer_pc">
+    <div class="zheng_footer_inner zheng_footer_cols">
+      <div class="zheng_footer_brand">
+        <a class="zheng_brand" href="index.html"><span class="zheng_brand_seal">茶</span><span class="zheng_brand_text"><strong>茶韵</strong><small>CHA YUN</small></span></a>
+        <p>传统茶文化展示网页设计与实现 · 以原生 HTML / CSS / JavaScript 搭一方数字茶席。</p>
+      </div>
+      <div class="zheng_footer_links">
+        <div class="zheng_footer_col">
+          <h4>关于</h4>
+          <a href="about.html">关于项目</a>
+          <a href="news.html">茶讯资讯</a>
+        </div>
+        <div class="zheng_footer_col">
+          <h4>工具</h4>
+          <a href="database.html">数据库工具</a>
+          <a href="search.html">茶品搜索</a>
+        </div>
+        <div class="zheng_footer_col">
+          <h4>管理</h4>
+          <a href="admin/index.html">后台管理</a>
+          <a href="login.html">登录 / 注册</a>
+        </div>
+      </div>
+    </div>
+    <div class="zheng_footer_copy">© 2026 茶韵 · 传统茶文化展示网页设计与实现 · <b>郑雯迪</b> · 24001010525</div>
+  </footer>
 
   <script src="js/zheng_background.js"></script>
   <script src="js/zheng_common.js"></script>

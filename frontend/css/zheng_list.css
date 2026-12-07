@@ -376,3 +376,40 @@
     font-size: 12.5px;
   }
 }
+
+/* ============================================================
+ * 图标接入（2026-12-07）：分类胶囊与卡片分类标签补图标
+ * ============================================================ */
+.zheng_filter_btn::before {
+  content: "\f3cd";
+  display: inline-block;
+  font-family: "zheng_iconfont";
+  font-style: normal;
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 1;
+  vertical-align: -0.125em;
+  opacity: 0.9;
+}
+
+.zheng_filter_btn[data-id="0"]::before { content: "\f30d"; }
+.zheng_filter_btn[data-id="1"]::before { content: "\f30d"; }
+.zheng_filter_btn[data-id="2"]::before { content: "\f3cd"; }
+.zheng_filter_btn[data-id="3"]::before { content: "\f5a2"; }
+.zheng_filter_btn[data-id="4"]::before { content: "\f7eb"; }
+.zheng_filter_btn[data-id="5"]::before { content: "\f292"; }
+.zheng_filter_btn[data-id="6"]::before { content: "\f194"; }
+.zheng_filter_btn[data-id="7"]::before { content: "\f214"; }
+.zheng_filter_btn[data-id="8"]::before { content: "\f4d0"; }
+
+.zheng_list_card_cat::before {
+  content: "\f3cd";
+  display: inline-block;
+  margin-right: 5px;
+  font-family: "zheng_iconfont";
+  font-style: normal;
+  font-weight: normal;
+  font-size: 11px;
+  line-height: 1;
+  vertical-align: -0.125em;
+}

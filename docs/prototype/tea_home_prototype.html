@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<!-- 姓名：郑雯迪 | 学号：24001010525 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440">
+  <title>茶韵 · 首页高保真原型（1440）</title>
+  <style>
+    /* ===== 高保真原型：1440 桌面 · 茶文化视觉语言 ===== */
+    @font-face {
+      font-family: "zheng_iconfont";
+      src: url("../../frontend/fonts/zheng_iconfont.woff2") format("woff2");
+      font-weight: normal;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --paper: #f6f1e6;
+      --paper-2: #efe6d4;
+      --ink: #1f2a22;
+      --ink-soft: #55685b;
+      --tea: #8a6a3f;
+      --celadon: #5f7f6a;
+      --gold: #b08d57;
+      --line: rgba(138, 106, 63, 0.16);
+      --card: rgba(255, 255, 255, 0.66);
+      --shadow: 0 22px 48px -30px rgba(31, 42, 34, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+      background:
+        radial-gradient(1200px 620px at 84% -10%, rgba(176, 141, 87, 0.22), transparent 62%),
+        radial-gradient(940px 520px at 4% 106%, rgba(95, 127, 106, 0.16), transparent 60%),
+        linear-gradient(160deg, var(--paper) 0%, #f2ead9 50%, #ece1cd 100%);
+      background-attachment: fixed;
+    }
+
+    .p_icon {
+      display: inline-block;
+      font-family: "zheng_iconfont";
+      font-style: normal;
+      font-weight: normal;
+      line-height: 1;
+      vertical-align: -0.125em;
+    }
+    .p_cup::before { content: "\f7eb"; }
+    .p_flower::before { content: "\f3cd"; }
+    .p_droplet::before { content: "\f30d"; }
+    .p_sun::before { content: "\f5a2"; }
+    .p_book::before { content: "\f194"; }
+    .p_location::before { content: "\f3e8"; }
+    .p_calendar::before { content: "\f214"; }
+    .p_people::before { content: "\f4d0"; }
+    .p_search::before { content: "\f52a"; }
+    .p_arrow::before { content: "\f138"; }
+    .p_clock::before { content: "\f292"; }
+
+    .p_wrap {
+      width: 1200px;
+      max-width: calc(100% - 48px);
+      margin: 0 auto;
+    }
+
+    /* ---------- 顶部导航 ---------- */
+    .p_topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 72px;
+      background: rgba(246, 241, 230, 0.82);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 12px 30px -28px rgba(31, 42, 34, 0.5);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .p_topbar_inner {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      height: 72px;
+    }
+
+    .p_brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 0 0 auto;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .p_seal {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(138, 106, 63, 0.55);
+      border-radius: 11px;
+      background: linear-gradient(150deg, #fffdf7, #f2e8d4);
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.6);
+      font-family: "Source Han Serif SC", "Songti SC", "SimSun", serif;
+      font-size: 22px;
+      color: var(--tea);
+    }
+
+    .p_brand_text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+    }
+
+    .p_brand_text strong {
+      font-family: "Source Han Serif SC", "Songti SC", "SimSun", serif;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+    }
+
+    .p_brand_text small {
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      color: var(--ink-soft);
+    }
+
+    .p_nav {
+      display: flex;
+      flex: 1 1 auto;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .p_nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--ink-soft);
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: color 0.22s ease, background 0.22s ease;
+    }
+
+    .p_nav a .p_icon {
+      margin-right: 6px;
+      font-size: 15px;
+      color: var(--tea);
+      opacity: 0.85;
+    }
+
+    .p_nav a.is-active {
+      color: var(--tea);
+      background: rgba(138, 106, 63, 0.12);
+      font-weight: 600;
+    }
+
+    .p_login {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+      padding: 9px 20px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--ink-soft);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+
+    .p_login .p_icon {
+      font-size: 14px;
+      color: var(--tea);
+    }
+
+    /* ---------- Hero ---------- */
+    .p_hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 48px;
+      align-items: center;
+      min-height: 520px;
+      padding: 46px 0 42px;
+    }
+
+    .p_eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: var(--ink-soft);
+    }
+
+    .p_eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .p_eyebrow .p_tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(176, 141, 87, 0.12);
+      color: var(--tea);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .p_hero_title {
+      margin: 0;
+      font-family: "Source Han Serif SC", "Songti SC", "SimSun", serif;
+      font-size: 68px;
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: 0.03em;
+    }
+
+    .p_hero_title span { color: var(--tea); }
+
+    .p_hero_desc {
+      max-width: 34em;
+      margin: 24px 0 30px;
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .p_hero_actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .p_btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 26px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--tea), #6f5228);
+      box-shadow: 0 16px 28px -18px rgba(31, 42, 34, 0.65);
+      color: #fff;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+
+    .p_btn .p_icon {
+      margin-left: 7px;
+      font-size: 14px;
+    }
+
+    .p_btn_ghost {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.6);
+      box-shadow: none;
+      color: var(--tea);
+    }
+
+    .p_stats {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: 38px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .p_stats li {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 0 28px;
+      border-left: 1px solid var(--line);
+    }
+
+    .p_stats li:first-child {
+      padding-left: 0;
+      border-left: none;
+    }
+
+    .p_stats strong {
+      font-family: "Source Han Serif SC", "Songti SC", "SimSun", serif;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .p_stats span {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--ink-soft);
+    }
+
+    /* ---------- Hero 图片卡 ---------- */
+    .p_hero_card {
+      position: relative;
+      height: 460px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 26px;
+      box-shadow: 0 40px 70px -40px rgba(31, 42, 34, 0.62);
+      color: #fff;
+    }
+
+    .p_hero_card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .p_hero_card_mask {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 32, 25, 0.02) 26%, rgba(20, 32, 25, 0.78) 100%);
+    }
+
+    .p_hero_top {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      backdrop-filter: blur(6px);
+    }
+
+    .p_hero_body {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 30px 32px 48px;
+    }
+
+    .p_hero_body h2 {
+      margin: 0 0 10px;
+      font-family: "Source Han Serif SC", "Songti SC", "SimSun", serif;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .p_hero_body p {
+      max-width: 30em;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .p_dots {
+      position: absolute;
+      right: 30px;
+      bottom: 20px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .p_dots span {
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .p_dots span.is-active {
+      width: 24px;
+      background: #fff;
+    }
+
+    /* ---------- 区块标题 ---------- */
+    .p_section_head {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .p_section_head h2 {
+      margin: 0;
+      font-family: "Source Han Serif SC", "Songti SC", "SimSun", serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+    }
+
+    .p_section_head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--line), transparent);
+    }
+
+    .p_section_head span {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--ink-soft);
+    }
+
+    /* ---------- 茶类带 ---------- */
+    .p_cats { padding: 44px 0 8px; }
+
+    .p_cat_band {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .p_cat_card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 10px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .p_cat_icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.9), rgba(176, 141, 87, 0.2));
+      border: 1px solid rgba(138, 106, 63, 0.24);
+      color: var(--tea);
+      font-size: 21px;
+    }
+
+    .p_cat_name {
+      font-family: "Source Han Serif SC", "Songti SC", "SimSun", serif;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+    }
+
+    .p_cat_count {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--tea);
+    }
+
+    /* ---------- 精选茶品 ---------- */
+    .p_featured { padding: 48px 0 8px; }
+
+    .p_feature_grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .p_feature_card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .p_feature_cover {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #e6dcc6;
+    }
+
+    .p_feature_cover img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .p_feature_badge {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--tea);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      backdrop-filter: blur(4px);
+    }
+
+    .p_feature_badge .p_icon { font-size: 12px; }
+
+    .p_feature_body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 17px 18px;
+    }
+
+    .p_feature_title {
+      margin: 0;
+      font-family: "Source Han Serif SC", "Songti SC", "SimSun", serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .p_feature_desc {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      line-height: 1.8;
+    }
+
+    .p_feature_meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .p_feature_meta .p_icon { color: var(--tea); font-size: 13px; }
+
+    /* ---------- 全站页面 ---------- */
+    .p_pages { padding: 48px 0 10px; }
+
+    .p_page_grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .p_page_card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 18px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 16px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      color: inherit;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+    }
+
+    .p_page_icon {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(138, 106, 63, 0.12);
+      color: var(--tea);
+      font-size: 17px;
+    }
+
+    .p_page_name {
+      font-family: "Source Han Serif SC", "Songti SC", "SimSun", serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .p_page_status {
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+    }
+
+    .p_status_done {
+      background: rgba(95, 127, 106, 0.16);
+      color: #33553d;
+    }
+
+    .p_status_do {
+      border: 1px dashed rgba(138, 106, 63, 0.32);
+      background: rgba(138, 106, 63, 0.1);
+      color: var(--tea);
+    }
+
+    /* ---------- 页脚 ---------- */
+    .p_footer {
+      margin-top: 56px;
+      border-top: 1px solid var(--line);
+      background: rgba(246, 241, 230, 0.7);
+      backdrop-filter: blur(10px);
+    }
+
+    .p_footer_inner {
+      display: grid;
+      grid-template-columns: 1.1fr 2fr;
+      gap: 40px;
+      padding: 40px 0 30px;
+    }
+
+    .p_footer_brand {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .p_footer_brand .p_brand { gap: 12px; }
+
+    .p_footer_brand p {
+      max-width: 26em;
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      line-height: 1.9;
+    }
+
+    .p_footer_cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .p_footer_col h4 {
+      margin: 0 0 14px;
+      font-family: "Source Han Serif SC", "Songti SC", "SimSun", serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--ink);
+    }
+
+    .p_footer_col a {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+    }
+
+    .p_footer_col a .p_icon {
+      font-size: 13px;
+      color: var(--tea);
+    }
+
+    .p_footer_copy {
+      padding: 16px 0 22px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-align: center;
+    }
+
+    .p_footer_copy b { color: var(--tea); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="p_topbar">
+    <div class="p_wrap p_topbar_inner">
+      <a class="p_brand" href="#">
+        <span class="p_seal">茶</span>
+        <span class="p_brand_text"><strong>茶韵</strong><small>CHA YUN</small></span>
+      </a>
+      <nav class="p_nav">
+        <a class="is-active" href="#"><i class="p_icon p_cup"></i>首页</a>
+        <a href="#"><i class="p_icon p_flower"></i>茶品</a>
+        <a href="#"><i class="p_icon p_search"></i>搜索</a>
+        <a href="#"><i class="p_icon p_book"></i>茶讯</a>
+        <a href="#"><i class="p_icon p_sun"></i>茶图</a>
+        <a href="#"><i class="p_icon p_people"></i>我的</a>
+        <a href="#"><i class="p_icon p_location"></i>关于</a>
+      </nav>
+      <a class="p_login" href="#"><i class="p_icon p_people"></i>登录</a>
+    </div>
+  </header>
+
+  <main class="p_wrap">
+    <!-- Hero -->
+    <section class="p_hero">
+      <div class="p_hero_text">
+        <p class="p_eyebrow"><span class="p_tag"><i class="p_icon p_cup"></i>PC</span>传统茶文化展示</p>
+        <h1 class="p_hero_title">一盏茶，见<span>山河</span></h1>
+        <p class="p_hero_desc">
+          取一撮春芽，注一壶山泉。茶韵以原生网页技术梳理中国茶的产地、品类与冲泡之道，
+          在宣纸与墨绿之间，让千年茶事于屏幕之上缓缓舒展。
+        </p>
+        <div class="p_hero_actions">
+          <a class="p_btn" href="#">开始品鉴<i class="p_icon p_arrow"></i></a>
+          <a class="p_btn p_btn_ghost" href="#">了解茶韵<i class="p_icon p_arrow"></i></a>
+        </div>
+        <ul class="p_stats">
+          <li><strong>8</strong><span>茶类</span></li>
+          <li><strong>15</strong><span>茶品</span></li>
+          <li><strong>25</strong><span>接口</span></li>
+        </ul>
+      </div>
+
+      <div class="p_hero_visual">
+        <div class="p_hero_card">
+          <img src="../../frontend/images/tea_ceremony.jpg" alt="茶艺">
+          <span class="p_hero_card_mask"></span>
+          <span class="p_hero_top"><i class="p_icon p_cup"></i>今日茶席</span>
+          <div class="p_hero_body">
+            <h2>一席茶事，半日清欢</h2>
+            <p>从唐煮宋点到明清瀹饮，一器一席皆藏审美。跟随节气落座，看茶烟起，听水声缓。</p>
+          </div>
+          <div class="p_dots">
+            <span class="is-active"></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 茶类带 -->
+    <section class="p_cats">
+      <div class="p_section_head"><h2>茶类一览</h2><span>8 大茶类 · 逐类品读</span></div>
+      <div class="p_cat_band">
+        <div class="p_cat_card"><span class="p_cat_icon"><i class="p_icon p_droplet"></i></span><span class="p_cat_name">绿茶</span><span class="p_cat_count">2 款</span></div>
+        <div class="p_cat_card"><span class="p_cat_icon"><i class="p_icon p_flower"></i></span><span class="p_cat_name">白茶</span><span class="p_cat_count">2 款</span></div>
+        <div class="p_cat_card"><span class="p_cat_icon"><i class="p_icon p_sun"></i></span><span class="p_cat_name">黄茶</span><span class="p_cat_count">2 款</span></div>
+        <div class="p_cat_card"><span class="p_cat_icon"><i class="p_icon p_cup"></i></span><span class="p_cat_name">乌龙茶</span><span class="p_cat_count">2 款</span></div>
+        <div class="p_cat_card"><span class="p_cat_icon"><i class="p_icon p_clock"></i></span><span class="p_cat_name">红茶</span><span class="p_cat_count">2 款</span></div>
+        <div class="p_cat_card"><span class="p_cat_icon"><i class="p_icon p_book"></i></span><span class="p_cat_name">黑茶</span><span class="p_cat_count">2 款</span></div>
+        <div class="p_cat_card"><span class="p_cat_icon"><i class="p_icon p_calendar"></i></span><span class="p_cat_name">茶器</span><span class="p_cat_count">2 款</span></div>
+        <div class="p_cat_card"><span class="p_cat_icon"><i class="p_icon p_people"></i></span><span class="p_cat_name">茶艺</span><span class="p_cat_count">1 款</span></div>
+      </div>
+    </section>
+
+    <!-- 精选茶品 -->
+    <section class="p_featured">
+      <div class="p_section_head"><h2>精选茶品</h2><span>共 4 款 · 编辑推荐</span></div>
+      <div class="p_feature_grid">
+        <article class="p_feature_card">
+          <div class="p_feature_cover">
+            <img src="../../frontend/images/longjing_tea_processing.jpg" alt="西湖龙井">
+            <span class="p_feature_badge"><i class="p_icon p_flower"></i>绿茶</span>
+          </div>
+          <div class="p_feature_body">
+            <h3 class="p_feature_title">西湖龙井</h3>
+            <p class="p_feature_desc">清明前后只取一芽一叶初展，摊青、辉锅之后成就一杯清冽豆香。</p>
+            <div class="p_feature_meta"><i class="p_icon p_clock"></i>9,860 阅读</div>
+          </div>
+        </article>
+        <article class="p_feature_card">
+          <div class="p_feature_cover">
+            <img src="../../frontend/images/white_tea_buds.jpg" alt="白毫银针">
+            <span class="p_feature_badge"><i class="p_icon p_flower"></i>白茶</span>
+          </div>
+          <div class="p_feature_body">
+            <h3 class="p_feature_title">白毫银针</h3>
+            <p class="p_feature_desc">不炒不揉，只经萎凋与干燥，满披白毫的芽头在杯中缓缓舒展。</p>
+            <div class="p_feature_meta"><i class="p_icon p_clock"></i>7,320 阅读</div>
+          </div>
+        </article>
+        <article class="p_feature_card">
+          <div class="p_feature_cover">
+            <img src="../../frontend/images/tea_ceremony.jpg" alt="武夷岩茶">
+            <span class="p_feature_badge"><i class="p_icon p_flower"></i>乌龙茶</span>
+          </div>
+          <div class="p_feature_body">
+            <h3 class="p_feature_title">武夷岩茶</h3>
+            <p class="p_feature_desc">做青与焙火并重，岩骨花香层次分明，七泡之后仍有余韵。</p>
+            <div class="p_feature_meta"><i class="p_icon p_clock"></i>6,540 阅读</div>
+          </div>
+        </article>
+        <article class="p_feature_card">
+          <div class="p_feature_cover">
+            <img src="../../frontend/images/puerh_tea_cake.jpg" alt="普洱熟茶">
+            <span class="p_feature_badge"><i class="p_icon p_flower"></i>黑茶</span>
+          </div>
+          <div class="p_feature_body">
+            <h3 class="p_feature_title">普洱熟茶</h3>
+            <p class="p_feature_desc">经渥堆与岁月陈化，汤色红浓，滋味醇厚绵滑，暖意入喉。</p>
+            <div class="p_feature_meta"><i class="p_icon p_clock"></i>5,180 阅读</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 全站页面 -->
+    <section class="p_pages">
+      <div class="p_section_head"><h2>全站页面</h2><span>PC 端 · 一键抵达</span></div>
+      <div class="p_page_grid">
+        <a class="p_page_card" href="#"><span class="p_page_icon"><i class="p_icon p_cup"></i></span><span class="p_page_name">首页</span><span class="p_page_status p_status_done">已完成</span></a>
+        <a class="p_page_card" href="#"><span class="p_page_icon"><i class="p_icon p_flower"></i></span><span class="p_page_name">茶品列表</span><span class="p_page_status p_status_done">已完成</span></a>
+        <a class="p_page_card" href="#"><span class="p_page_icon"><i class="p_icon p_book"></i></span><span class="p_page_name">茶品详情</span><span class="p_page_status p_status_done">已完成</span></a>
+        <a class="p_page_card" href="#"><span class="p_page_icon"><i class="p_icon p_search"></i></span><span class="p_page_name">搜索</span><span class="p_page_status p_status_done">已完成</span></a>
+        <a class="p_page_card" href="#"><span class="p_page_icon"><i class="p_icon p_sun"></i></span><span class="p_page_name">茶讯</span><span class="p_page_status p_status_do">完善中</span></a>
+        <a class="p_page_card" href="#"><span class="p_page_icon"><i class="p_icon p_location"></i></span><span class="p_page_name">茶图</span><span class="p_page_status p_status_done">已完成</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="p_footer">
+    <div class="p_wrap">
+      <div class="p_footer_inner">
+        <div class="p_footer_brand">
+          <a class="p_brand" href="#">
+            <span class="p_seal">茶</span>
+            <span class="p_brand_text"><strong>茶韵</strong><small>CHA YUN</small></span>
+          </a>
+          <p>传统茶文化展示网页设计与实现 · 以原生 HTML / CSS / JavaScript 搭一方数字茶席。</p>
+        </div>
+        <div class="p_footer_cols">
+          <div class="p_footer_col">
+            <h4>关于</h4>
+            <a href="#"><i class="p_icon p_book"></i>关于项目</a>
+            <a href="#"><i class="p_icon p_book"></i>茶讯资讯</a>
+          </div>
+          <div class="p_footer_col">
+            <h4>工具</h4>
+            <a href="#"><i class="p_icon p_droplet"></i>数据库工具</a>
+            <a href="#"><i class="p_icon p_search"></i>茶品搜索</a>
+          </div>
+          <div class="p_footer_col">
+            <h4>管理</h4>
+            <a href="#"><i class="p_icon p_calendar"></i>后台管理</a>
+            <a href="#"><i class="p_icon p_people"></i>登录 / 注册</a>
+          </div>
+        </div>
+      </div>
+      <div class="p_footer_copy">© 2026 茶韵 · 传统茶文化展示网页设计与实现 · <b>郑雯迪</b> · 24001010525</div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -243,3 +243,43 @@ AI：
 ```
 
 ---
+
+## 2026-12-07 16:36
+
+**大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```text
+项目 d:\高级网页设计\24001010525-郑雯迪（PC 端茶文化站「茶韵」，原生 HTML/CSS/JS，无框架无 CDN；后端已在 http://localhost:525 运行）。请先读 AGENTS.md、frontend/index.html、frontend/css/zheng_main.css、css/zheng_common.css、css/zheng_index.css、js/zheng_index.js、js/zheng_common.js、js/zheng_background.js，以及 frontend/css/zheng_iconfont.css（本地图标字体，类名 zheng_icon_*：cup/flower/droplet/sun/book/location/calendar/people/search/arrow/clock）。
+
+背景：课程报告需要“原创原型稿”作为页面相似度佐证，并把首页改成与之匹配。无法登录用户的 Figma 账号，因此用可导入 Figma 的高保真 HTML 原型代替（1440 宽），再按原型实现首页。
+
+任务一：原创首页原型稿
+1. 新建 `docs/prototype/tea_home_prototype.html`（独立静态页，纯 HTML+CSS 内联或独立 css，不依赖后端；可用 frontend/images 下图片以相对路径 `../../frontend/images/xxx.jpg` 引用），按 1440px 桌面设计：
+   - 顶部 72px 导航：左侧「茶」印章 + 茶韵 CHA YUN，中间 7 项导航（带图标），右侧登录胶囊按钮
+   - Hero（约 520px）：左侧眉题「PC · 传统茶文化展示」、主标题「一盏茶，见山河」、说明文案、两个按钮（开始品鉴 / 了解茶韵）、三个数据（8 茶类 / 15 茶品 / 25 接口）；右侧大圆角图片卡（tea_ceremony.jpg）叠标题与圆点
+   - 茶类带：8 个分类小卡（图标 + 名称 + 数量）
+   - 精选茶品：4 张卡片（封面、分类徽标、标题、摘要、阅读量）
+   - 全站页面：6 个入口磁贴（图标 + 名称 + 状态）
+   - 页脚：三列（关于/工具/管理），带图标与版权
+   - 配色沿用宣纸白 #f6f1e6、墨绿 #1f2a22、茶褐 #8a6a3f、青瓷 #5f7f6a、金色 #b08d57；标题宋体、正文无衬线；整体留白充足、卡片圆角 18px、轻阴影
+2. 用无头浏览器（puppeteer-core + Edge，或 msedge --headless）将该原型页截图保存为 `docs/prototype/tea_home_prototype.png`，宽度 1440，高度 2400 左右（可 fullPage），要求文字清晰、无缺失图片。截图后自己 Read 检查。
+
+任务二：按原型改造真实首页（保留现有接口与公共层）
+3. 重写 `frontend/index.html` 的页头与主体结构，使之与原型一致（导航、Hero、分类带、精选、全站页面、页脚）；继续使用真实接口：GET /api/category/list（8 类+teaCount）、GET /api/tea/list?page=1&size=5（轮播 5 张，自动 4s、箭头、圆点）、GET /api/tea/list?page=1&size=4（精选 4 张）；保留 Canvas 背景（js/zheng_background.js）与「全站页面」入口（index/list/detail/search/news/gallery/login/register/profile/about/admin/database）。
+4. 同步更新 `frontend/css/zheng_index.css`、`frontend/js/zheng_index.js`（类名/函数 zheng_ 前缀），保证 1440/1100/760 无横向溢出，控制台输出接口数据与错误。
+
+任务三：图标接入（≥3 类位置，优先纯 CSS 实现，避免逐页改 HTML）
+5. 在 `frontend/css/zheng_common.css` 末尾追加：导航 7 项 `::before` 图标（用 zheng_iconfont 字体与正确 Unicode：cup \f7eb、flower \f3cd、search \f52a、book \f194、sun \f5a2、people \f4d0、location \f3e8，按 data-nav 精确匹配）；页脚链接（about/database/admin）图标；按钮 `.zheng_btn` 箭头图标；`#zheng_nav_user` 人物图标。注意 inline-block、垂直居中、间距 6px，不影响点击区域。
+6. 在 `frontend/css/zheng_index.css` 为主要卡片（分类卡、精选卡、全站磁贴）补徽标图标；在 `frontend/css/zheng_list.css` 给分类胶囊或卡片标签补图标。确保全站实际可见图标 ≥3 处（导航/页脚/卡片/按钮）。
+7. 不改动 zheng_main.css、zheng_iconfont.css 与 backend 代码；不改其他页面 HTML（详情/列表等通过公共 CSS 自动获得导航图标）。
+
+验证（必须）：
+- 新首页截图保存到 `C:\Users\lenovo\AppData\Local\Temp\zheng_report_shots\14_index_new.png`（1440×1000），Read 检查与原型风格一致、轮播与 4 张卡有真实数据、图标渲染正常（非方框/空白）
+- 原型截图与首页截图都要能看到导航图标、页脚图标、卡片图标
+- `node --check` 两个 js；Invoke-WebRequest /index.html 200；无控制台 error（可用无头浏览器读取控制台）
+最后汇报：文件清单、原型与实现的对应关系、图标出现的具体位置（≥3 处）、截图路径与验证结果。
+```
+
+---

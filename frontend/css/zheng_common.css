@@ -461,3 +461,88 @@ body {
     padding: 18px 16px 22px;
   }
 }
+
+/* ============================================================
+ * 图标接入（2026-12-07）：本地 iconfont，纯 CSS 伪元素注入
+ * 覆盖位置：导航 7 项、页脚链接、按钮、登录胶囊
+ * ============================================================ */
+@font-face {
+  font-family: "zheng_iconfont";
+  src: url("../fonts/zheng_iconfont.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+/* ---------- 顶部导航 7 项图标（按 data-nav 精确匹配） ---------- */
+.zheng_nav_links a::before {
+  content: "\f7eb";
+  display: inline-block;
+  margin-right: 6px;
+  font-family: "zheng_iconfont";
+  font-style: normal;
+  font-weight: normal;
+  font-size: 15px;
+  line-height: 1;
+  vertical-align: -0.125em;
+  opacity: 0.85;
+}
+
+.zheng_nav_links a[data-nav="index"]::before { content: "\f7eb"; }
+.zheng_nav_links a[data-nav="list"]::before { content: "\f3cd"; }
+.zheng_nav_links a[data-nav="search"]::before { content: "\f52a"; }
+.zheng_nav_links a[data-nav="news"]::before { content: "\f194"; }
+.zheng_nav_links a[data-nav="gallery"]::before { content: "\f5a2"; }
+.zheng_nav_links a[data-nav="profile"]::before { content: "\f4d0"; }
+.zheng_nav_links a[data-nav="about"]::before { content: "\f3e8"; }
+
+/* ---------- 页脚链接图标（关于 / 数据库 / 后台） ---------- */
+.zheng_footer_inner a[href^="about"]::before,
+.zheng_footer_inner a[href^="database"]::before,
+.zheng_footer_inner a[href^="admin"]::before {
+  display: inline-block;
+  margin-right: 6px;
+  font-family: "zheng_iconfont";
+  font-style: normal;
+  font-weight: normal;
+  font-size: 13px;
+  line-height: 1;
+  vertical-align: -0.125em;
+  opacity: 0.9;
+}
+
+.zheng_footer_inner a[href^="about"]::before { content: "\f194"; }
+.zheng_footer_inner a[href^="database"]::before { content: "\f30d"; }
+.zheng_footer_inner a[href^="admin"]::before { content: "\f292"; }
+
+/* ---------- 按钮箭头图标 ---------- */
+.zheng_btn::after {
+  content: "\f138";
+  display: inline-block;
+  margin-left: 6px;
+  font-family: "zheng_iconfont";
+  font-style: normal;
+  font-weight: normal;
+  font-size: 0.92em;
+  line-height: 1;
+  vertical-align: -0.08em;
+  transition: transform 0.24s ease;
+}
+
+.zheng_btn:hover::after {
+  transform: translateX(2px);
+}
+
+/* ---------- 登录胶囊人物图标 ---------- */
+#zheng_nav_user::before,
+.zheng_nav_user::before {
+  content: "\f4d0";
+  display: inline-block;
+  margin-right: 6px;
+  font-family: "zheng_iconfont";
+  font-style: normal;
+  font-weight: normal;
+  font-size: 13px;
+  line-height: 1;
+  vertical-align: -0.125em;
+}
