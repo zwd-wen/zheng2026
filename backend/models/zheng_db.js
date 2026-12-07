@@ -12,7 +12,9 @@ const zheng_pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  charset: 'utf8mb4'
+  charset: 'utf8mb4',
+  // MySQL 8 默认 caching_sha2_password，本地未启用 TLS 时需允许获取服务端公钥
+  allowPublicKeyRetrieval: true
 });
 
 async function zheng_query(zheng_sql, zheng_params = []) {
